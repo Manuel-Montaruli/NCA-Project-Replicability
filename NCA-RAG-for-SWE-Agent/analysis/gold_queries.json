@@ -1,0 +1,309 @@
+{
+  "description": "Gold queries for offline retrieval eval. A hit = a top-k chunk contains `expect` (case-insensitive, flag-boundary aware). source=seed (plan) or trial (real agent queries).",
+  "queries": [
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "sarif output format",
+      "expect": "--sarif",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "json output",
+      "expect": "--json",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "exclude paths",
+      "expect": "--exclude",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "only include some files",
+      "expect": "--include",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "filter by severity",
+      "expect": "--severity",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "fail with error code on findings",
+      "expect": "--error",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "disable metrics",
+      "expect": "--metrics",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "rule timeout",
+      "expect": "--timeout",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "write results to a file",
+      "expect": "--output",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "baseline commit",
+      "expect": "--baseline-commit",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "parallel jobs",
+      "expect": "--jobs",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "max file size",
+      "expect": "--max-target-bytes",
+      "source": "seed"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "exit codes",
+      "expect": "Exit codes",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "select rules",
+      "expect": "extend-select",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "apply unsafe fixes",
+      "expect": "--unsafe-fixes",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "suppress a violation inline",
+      "expect": "noqa",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "add noqa comments automatically",
+      "expect": "--add-noqa",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "ignore rules per file",
+      "expect": "per-file-ignores",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "exit codes",
+      "expect": "Exit codes",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "line length",
+      "expect": "line-length",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "quote style",
+      "expect": "quote-style",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "check formatting without writing",
+      "expect": "--check",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "format code in docstrings",
+      "expect": "docstring-code-format",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "disable formatting for a block",
+      "expect": "fmt: off",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "tabs or spaces",
+      "expect": "indent-style",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff format",
+      "tags": [
+        "ruff",
+        "format"
+      ],
+      "query": "exit codes",
+      "expect": "Exit codes",
+      "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "select and ignore rule codes",
+      "expect": "lint.ignore",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "scan config json output",
+      "expect": "--json",
+      "source": "trial"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "ruff check select rules configuration",
+      "expect": "lint.select",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "semgrep scan config json severity usage",
+      "expect": "--severity",
+      "source": "trial"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "select and ignore rule codes configuration",
+      "expect": "lint.ignore",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "scan config severity json output usage",
+      "expect": "--config",
+      "source": "trial"
+    }
+  ]
+}

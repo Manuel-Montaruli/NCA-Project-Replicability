@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Dense combos install their own Python (see install.sh); lexical combos use SWE-ReX's.
+RAG_PYTHON="/root/rag-venv/bin/python"
+if [[ ! -x "$RAG_PYTHON" ]]; then
+  RAG_PYTHON="/root/python3.11/bin/python3"
+fi
+if [[ ! -x "$RAG_PYTHON" ]]; then
+  RAG_PYTHON="python3"
+fi
+
+exec "$RAG_PYTHON" "$SCRIPT_DIR/../src/rag_tool.py" "$@"

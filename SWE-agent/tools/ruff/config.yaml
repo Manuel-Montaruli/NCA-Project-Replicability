@@ -1,0 +1,29 @@
+tools:
+  ruff:
+    signature: "ruff <ruff_cli_arguments>"
+    docstring: >-
+      Run the Ruff Python linter and formatter against files or directories in
+      the current repository.
+
+      Pass any valid Ruff CLI arguments after `ruff`.
+
+      Common uses:
+      - `ruff --version`
+      - `ruff check .`
+      - `ruff check path/to/file.py`
+      - `ruff check --select E,F,W,I .`
+      - `ruff check --output-format concise .`
+      - `ruff check --fix path/to/file.py`
+      - `ruff format --check .`
+      - `ruff format --diff path/to/file.py`
+      - `ruff rule F401`
+
+      Use `ruff check` after editing Python files to catch syntax errors,
+      unused imports, and lint issues before running tests.
+    arguments:
+      - name: ruff_cli_arguments
+        type: string
+        description: >-
+          One or more arguments passed directly to the Ruff CLI.
+          For example: `check .` or `check --output-format concise src/`
+        required: true

@@ -1,0 +1,5130 @@
+{
+  "top_k": 3,
+  "n_queries": 32,
+  "results": [
+    {
+      "combo": "mdh23__bm25",
+      "hit@1": 0.875,
+      "hit@3": 0.969,
+      "mrr@3": 0.922,
+      "hit@3_notags": 0.969,
+      "mean_words": 4089.4,
+      "over_1500_words": true,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7033,
+          "top_ids": [
+            "1_2",
+            "1_3",
+            "1_1"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7139,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_4"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7106,
+          "top_ids": [
+            "1_5",
+            "1_0",
+            "1_2"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1275,
+          "top_ids": [
+            "2_2",
+            "2_5",
+            "2_4"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 576,
+          "top_ids": [
+            "2_7",
+            "2_6",
+            "2_8"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1933,
+          "top_ids": [
+            "2_11",
+            "2_14",
+            "2_5"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1466,
+          "top_ids": [
+            "2_13",
+            "2_11",
+            "2_15"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 2,
+          "rank_notags": 1,
+          "words": 949,
+          "top_ids": [
+            "2_7",
+            "2_10",
+            "2_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1466,
+          "top_ids": [
+            "2_15",
+            "2_13",
+            "2_11"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 777,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_7"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1067,
+          "top_ids": [
+            "3_12",
+            "3_3",
+            "3_2"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 272,
+          "top_ids": [
+            "3_1",
+            "3_14",
+            "3_8"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 614,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 1019,
+          "top_ids": [
+            "3_5",
+            "3_6",
+            "3_4"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 379,
+          "top_ids": [
+            "3_8",
+            "3_13",
+            "3_1"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 272,
+          "top_ids": [
+            "3_8",
+            "3_1",
+            "3_14"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 753,
+          "top_ids": [
+            "2_2",
+            "2_4",
+            "2_8"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "mdh23__bm25code",
+      "hit@1": 0.906,
+      "hit@3": 0.969,
+      "mrr@3": 0.938,
+      "hit@3_notags": 0.969,
+      "mean_words": 4086.9,
+      "over_1500_words": true,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7106,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_0"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7106,
+          "top_ids": [
+            "1_5",
+            "1_0",
+            "1_2"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1480,
+          "top_ids": [
+            "2_5",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 576,
+          "top_ids": [
+            "2_7",
+            "2_6",
+            "2_8"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1933,
+          "top_ids": [
+            "2_11",
+            "2_14",
+            "2_5"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1918,
+          "top_ids": [
+            "2_13",
+            "2_11",
+            "2_5"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 949,
+          "top_ids": [
+            "2_10",
+            "2_7",
+            "2_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1466,
+          "top_ids": [
+            "2_15",
+            "2_11",
+            "2_13"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 1078,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_12"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1067,
+          "top_ids": [
+            "3_12",
+            "3_3",
+            "3_2"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 272,
+          "top_ids": [
+            "3_1",
+            "3_14",
+            "3_8"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 614,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 1019,
+          "top_ids": [
+            "3_5",
+            "3_6",
+            "3_4"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 490,
+          "top_ids": [
+            "3_0",
+            "3_1",
+            "3_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 260,
+          "top_ids": [
+            "3_8",
+            "3_1",
+            "3_0"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 753,
+          "top_ids": [
+            "2_2",
+            "2_4",
+            "2_8"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "mdh23__hybrid",
+      "hit@1": 0.781,
+      "hit@3": 1.0,
+      "mrr@3": 0.885,
+      "hit@3_notags": 0.75,
+      "mean_words": 4136.1,
+      "over_1500_words": true,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 6943,
+          "top_ids": [
+            "1_0",
+            "1_2",
+            "1_3"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 7106,
+          "top_ids": [
+            "1_0",
+            "1_2",
+            "1_5"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 6943,
+          "top_ids": [
+            "1_2",
+            "1_3",
+            "1_0"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 6943,
+          "top_ids": [
+            "1_0",
+            "1_2",
+            "1_3"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 6943,
+          "top_ids": [
+            "1_2",
+            "1_3",
+            "1_0"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7106,
+          "top_ids": [
+            "1_2",
+            "1_0",
+            "1_5"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 7033,
+          "top_ids": [
+            "1_2",
+            "1_3",
+            "1_1"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_0"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7029,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_0"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 3,
+          "rank_notags": 0,
+          "words": 7033,
+          "top_ids": [
+            "1_3",
+            "1_1",
+            "1_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7106,
+          "top_ids": [
+            "1_5",
+            "1_0",
+            "1_2"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1275,
+          "top_ids": [
+            "2_2",
+            "2_5",
+            "2_4"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 576,
+          "top_ids": [
+            "2_7",
+            "2_6",
+            "2_8"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1933,
+          "top_ids": [
+            "2_11",
+            "2_5",
+            "2_14"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1918,
+          "top_ids": [
+            "2_13",
+            "2_11",
+            "2_5"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1355,
+          "top_ids": [
+            "2_10",
+            "2_11",
+            "2_8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1854,
+          "top_ids": [
+            "2_15",
+            "2_11",
+            "2_2"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 1078,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_12"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 744,
+          "top_ids": [
+            "3_12",
+            "3_3",
+            "3_11"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 531,
+          "top_ids": [
+            "3_5",
+            "3_8",
+            "3_14"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 873,
+          "top_ids": [
+            "3_4",
+            "3_3",
+            "3_5"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 1019,
+          "top_ids": [
+            "3_5",
+            "3_6",
+            "3_4"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 873,
+          "top_ids": [
+            "3_3",
+            "3_4",
+            "3_5"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 519,
+          "top_ids": [
+            "3_8",
+            "3_1",
+            "3_6"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7062,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_4"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 958,
+          "top_ids": [
+            "2_2",
+            "2_8",
+            "2_3"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_1"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_1"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "mdh23ctx__bm25",
+      "hit@1": 0.719,
+      "hit@3": 0.812,
+      "mrr@3": 0.76,
+      "hit@3_notags": 0.875,
+      "mean_words": 727.2,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 924,
+          "top_ids": [
+            "1_11",
+            "1_23",
+            "1_14"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_7",
+            "1_21",
+            "1_15"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 1,
+          "words": 929,
+          "top_ids": [
+            "1_14",
+            "1_26",
+            "1_2"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 3,
+          "rank_notags": 1,
+          "words": 925,
+          "top_ids": [
+            "1_16",
+            "1_28",
+            "1_6"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 925,
+          "top_ids": [
+            "1_12",
+            "1_22",
+            "1_8"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 925,
+          "top_ids": [
+            "1_2",
+            "1_28",
+            "1_16"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 0,
+          "rank_notags": 3,
+          "words": 924,
+          "top_ids": [
+            "1_15",
+            "1_27",
+            "1_26"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 2,
+          "rank_notags": 3,
+          "words": 908,
+          "top_ids": [
+            "1_12",
+            "1_13",
+            "1_24"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 923,
+          "top_ids": [
+            "1_6",
+            "1_25",
+            "1_4"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 682,
+          "top_ids": [
+            "1_17",
+            "1_29",
+            "1_4"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 918,
+          "top_ids": [
+            "1_7",
+            "1_20",
+            "1_21"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 928,
+          "top_ids": [
+            "1_8",
+            "1_22",
+            "1_21"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 579,
+          "top_ids": [
+            "1_0",
+            "1_32",
+            "1_2"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 711,
+          "top_ids": [
+            "2_16",
+            "2_19",
+            "2_23"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 696,
+          "top_ids": [
+            "2_22",
+            "2_16",
+            "2_19"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 599,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_11"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 557,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_22"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 692,
+          "top_ids": [
+            "3_17",
+            "3_5",
+            "3_16"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 744,
+          "top_ids": [
+            "3_15",
+            "3_4",
+            "3_16"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "3_1",
+            "3_19",
+            "3_11"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 552,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 703,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_5"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 391,
+          "top_ids": [
+            "3_11",
+            "3_18",
+            "3_1"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "3_11",
+            "3_1",
+            "3_19"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 923,
+          "top_ids": [
+            "1_27",
+            "1_7",
+            "1_21"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 767,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_3"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 771,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_22"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "mdh23ctx__bm25code",
+      "hit@1": 0.75,
+      "hit@3": 0.844,
+      "mrr@3": 0.792,
+      "hit@3_notags": 0.906,
+      "mean_words": 716.0,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 924,
+          "top_ids": [
+            "1_11",
+            "1_23",
+            "1_14"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_21",
+            "1_7",
+            "1_15"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_2",
+            "1_14",
+            "1_15"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 925,
+          "top_ids": [
+            "1_16",
+            "1_28",
+            "1_6"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 925,
+          "top_ids": [
+            "1_12",
+            "1_8",
+            "1_22"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 844,
+          "top_ids": [
+            "1_32",
+            "1_2",
+            "1_4"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 0,
+          "rank_notags": 3,
+          "words": 924,
+          "top_ids": [
+            "1_15",
+            "1_27",
+            "1_26"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 2,
+          "rank_notags": 3,
+          "words": 908,
+          "top_ids": [
+            "1_12",
+            "1_13",
+            "1_24"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 923,
+          "top_ids": [
+            "1_6",
+            "1_25",
+            "1_4"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 682,
+          "top_ids": [
+            "1_17",
+            "1_29",
+            "1_3"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 918,
+          "top_ids": [
+            "1_7",
+            "1_20",
+            "1_21"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 928,
+          "top_ids": [
+            "1_8",
+            "1_22",
+            "1_21"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 579,
+          "top_ids": [
+            "1_32",
+            "1_0",
+            "1_2"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 783,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_8"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 711,
+          "top_ids": [
+            "2_16",
+            "2_19",
+            "2_23"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 696,
+          "top_ids": [
+            "2_22",
+            "2_19",
+            "2_16"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 599,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_11"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 557,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_22"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 692,
+          "top_ids": [
+            "3_5",
+            "3_17",
+            "3_16"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 534,
+          "top_ids": [
+            "3_15",
+            "3_17",
+            "3_4"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "3_1",
+            "3_19",
+            "3_11"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 552,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 507,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_6"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 447,
+          "top_ids": [
+            "3_0",
+            "3_1",
+            "3_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 265,
+          "top_ids": [
+            "3_11",
+            "3_1",
+            "3_0"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 793,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_19"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 923,
+          "top_ids": [
+            "1_27",
+            "1_21",
+            "1_7"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 359,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_10"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 767,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_3"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 793,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_19"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 771,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_22"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "mdh23ctx__hybrid",
+      "hit@1": 0.812,
+      "hit@3": 0.906,
+      "mrr@3": 0.854,
+      "hit@3_notags": 0.844,
+      "mean_words": 773.4,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_15",
+            "1_6",
+            "1_14"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 928,
+          "top_ids": [
+            "1_21",
+            "1_7",
+            "1_14"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 929,
+          "top_ids": [
+            "1_5",
+            "1_19",
+            "1_15"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 918,
+          "top_ids": [
+            "1_6",
+            "1_19",
+            "1_20"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 925,
+          "top_ids": [
+            "1_22",
+            "1_8",
+            "1_12"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 839,
+          "top_ids": [
+            "1_32",
+            "1_17",
+            "1_28"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 921,
+          "top_ids": [
+            "1_15",
+            "1_22",
+            "1_9"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 920,
+          "top_ids": [
+            "1_13",
+            "1_12",
+            "1_25"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 926,
+          "top_ids": [
+            "1_6",
+            "1_25",
+            "1_7"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 682,
+          "top_ids": [
+            "1_29",
+            "1_4",
+            "1_17"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 918,
+          "top_ids": [
+            "1_7",
+            "1_21",
+            "1_20"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 922,
+          "top_ids": [
+            "1_8",
+            "1_22",
+            "1_9"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 581,
+          "top_ids": [
+            "1_32",
+            "1_0",
+            "1_25"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 846,
+          "top_ids": [
+            "2_19",
+            "2_16",
+            "2_20"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 696,
+          "top_ids": [
+            "2_22",
+            "2_16",
+            "2_19"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 493,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_3"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 759,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_17"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 692,
+          "top_ids": [
+            "3_17",
+            "3_5",
+            "3_16"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 744,
+          "top_ids": [
+            "3_15",
+            "3_16",
+            "3_4"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 704,
+          "top_ids": [
+            "3_8",
+            "3_7",
+            "3_9"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 548,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_6"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 704,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_7"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 546,
+          "top_ids": [
+            "3_4",
+            "3_5",
+            "3_8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 732,
+          "top_ids": [
+            "3_11",
+            "3_7",
+            "3_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_7",
+            "1_21",
+            "1_15"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_21"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 917,
+          "top_ids": [
+            "1_12",
+            "1_9",
+            "1_28"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 922,
+          "top_ids": [
+            "1_21",
+            "1_9",
+            "1_15"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "clidoc__bm25",
+      "hit@1": 0.75,
+      "hit@3": 0.844,
+      "mrr@3": 0.797,
+      "hit@3_notags": 0.812,
+      "mean_words": 352.2,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 53,
+          "top_ids": [
+            "1_79",
+            "1_80",
+            "1_14"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 54,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_114"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 38,
+          "top_ids": [
+            "1_58",
+            "1_59",
+            "1_114"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 191,
+          "top_ids": [
+            "1_38",
+            "1_31",
+            "1_51"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 215,
+          "top_ids": [
+            "1_85",
+            "1_53",
+            "1_38"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 289,
+          "top_ids": [
+            "1_5",
+            "1_25",
+            "1_163"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 2,
+          "rank_notags": 1,
+          "words": 97,
+          "top_ids": [
+            "1_115",
+            "1_54",
+            "1_15"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 68,
+          "top_ids": [
+            "1_83",
+            "1_94",
+            "1_62"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 60,
+          "top_ids": [
+            "1_22",
+            "1_92",
+            "1_80"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 107,
+          "top_ids": [
+            "1_12",
+            "1_6",
+            "1_7"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 145,
+          "top_ids": [
+            "1_41",
+            "1_60",
+            "1_58"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 90,
+          "top_ids": [
+            "1_53",
+            "1_51",
+            "1_48"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "1_0",
+            "1_163",
+            "1_98"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 711,
+          "top_ids": [
+            "2_16",
+            "2_19",
+            "2_23"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 696,
+          "top_ids": [
+            "2_22",
+            "2_16",
+            "2_19"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 599,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_11"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 557,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_22"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 692,
+          "top_ids": [
+            "3_17",
+            "3_5",
+            "3_16"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 744,
+          "top_ids": [
+            "3_15",
+            "3_4",
+            "3_16"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 281,
+          "top_ids": [
+            "3_1",
+            "3_19",
+            "3_11"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 552,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 703,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_5"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 391,
+          "top_ids": [
+            "3_11",
+            "3_18",
+            "3_1"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "3_11",
+            "3_1",
+            "3_19"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 54,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_114"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_42",
+            "1_43"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 67,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_85"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "clidoc__bm25code",
+      "hit@1": 0.75,
+      "hit@3": 0.875,
+      "mrr@3": 0.812,
+      "hit@3_notags": 0.844,
+      "mean_words": 331.2,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 53,
+          "top_ids": [
+            "1_79",
+            "1_80",
+            "1_14"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 79,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_93"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 38,
+          "top_ids": [
+            "1_114",
+            "1_58",
+            "1_59"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 198,
+          "top_ids": [
+            "1_38",
+            "1_31",
+            "1_5"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 113,
+          "top_ids": [
+            "1_85",
+            "1_53",
+            "1_50"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 289,
+          "top_ids": [
+            "1_25",
+            "1_5",
+            "1_163"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 97,
+          "top_ids": [
+            "1_54",
+            "1_15",
+            "1_115"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 94,
+          "top_ids": [
+            "1_94",
+            "1_83",
+            "1_95"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 82,
+          "top_ids": [
+            "1_17",
+            "1_22",
+            "1_43"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 107,
+          "top_ids": [
+            "1_12",
+            "1_6",
+            "1_7"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 324,
+          "top_ids": [
+            "1_41",
+            "1_0",
+            "1_1"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 145,
+          "top_ids": [
+            "1_51",
+            "1_53",
+            "1_52"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 279,
+          "top_ids": [
+            "1_0",
+            "1_163",
+            "1_150"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 630,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_5"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 711,
+          "top_ids": [
+            "2_16",
+            "2_19",
+            "2_23"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 646,
+          "top_ids": [
+            "2_22",
+            "2_19",
+            "2_20"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 599,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_11"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 557,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_22"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 3,
+          "words": 529,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_17"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 534,
+          "top_ids": [
+            "3_15",
+            "3_4",
+            "3_17"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 281,
+          "top_ids": [
+            "3_1",
+            "3_11",
+            "3_19"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 548,
+          "top_ids": [
+            "3_5",
+            "3_4",
+            "3_6"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 507,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_6"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 447,
+          "top_ids": [
+            "3_0",
+            "3_1",
+            "3_2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 265,
+          "top_ids": [
+            "3_11",
+            "3_1",
+            "3_0"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 359,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_10"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_42",
+            "1_43"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_43",
+            "1_42"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "clidoc__hybrid",
+      "hit@1": 0.688,
+      "hit@3": 0.906,
+      "mrr@3": 0.786,
+      "hit@3_notags": 0.812,
+      "mean_words": 379.2,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 42,
+          "top_ids": [
+            "1_79",
+            "1_80",
+            "1_91"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 79,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_93"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 3,
+          "rank_notags": 3,
+          "words": 73,
+          "top_ids": [
+            "1_59",
+            "1_58",
+            "1_26"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 164,
+          "top_ids": [
+            "1_38",
+            "1_31",
+            "1_59"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 113,
+          "top_ids": [
+            "1_85",
+            "1_50",
+            "1_53"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 289,
+          "top_ids": [
+            "1_25",
+            "1_5",
+            "1_163"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 97,
+          "top_ids": [
+            "1_115",
+            "1_15",
+            "1_54"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 94,
+          "top_ids": [
+            "1_94",
+            "1_83",
+            "1_95"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 60,
+          "top_ids": [
+            "1_22",
+            "1_92",
+            "1_43"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 107,
+          "top_ids": [
+            "1_12",
+            "1_6",
+            "1_7"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 182,
+          "top_ids": [
+            "1_41",
+            "1_0",
+            "1_124"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 145,
+          "top_ids": [
+            "1_51",
+            "1_53",
+            "1_52"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 313,
+          "top_ids": [
+            "1_163",
+            "1_0",
+            "1_5"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 551,
+          "top_ids": [
+            "2_11",
+            "2_12",
+            "2_10"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 846,
+          "top_ids": [
+            "2_19",
+            "2_16",
+            "2_20"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 635,
+          "top_ids": [
+            "2_22",
+            "2_16",
+            "2_20"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 493,
+          "top_ids": [
+            "2_15",
+            "2_20",
+            "2_3"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 759,
+          "top_ids": [
+            "2_24",
+            "2_19",
+            "2_17"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 529,
+          "top_ids": [
+            "3_17",
+            "3_4",
+            "3_5"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 744,
+          "top_ids": [
+            "3_15",
+            "3_4",
+            "3_16"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 534,
+          "top_ids": [
+            "3_8",
+            "3_11",
+            "3_7"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 548,
+          "top_ids": [
+            "3_5",
+            "3_6",
+            "3_4"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 704,
+          "top_ids": [
+            "3_9",
+            "3_8",
+            "3_7"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 546,
+          "top_ids": [
+            "3_4",
+            "3_5",
+            "3_8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 732,
+          "top_ids": [
+            "3_11",
+            "3_7",
+            "3_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_3",
+            "2_2"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_21"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 40,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_158"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_6"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "win300__bm25",
+      "hit@1": 0.719,
+      "hit@3": 0.875,
+      "mrr@3": 0.771,
+      "hit@3_notags": 0.875,
+      "mean_words": 875.6,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w23",
+            "1_w11",
+            "1_w3"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w14"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 1,
+          "words": 897,
+          "top_ids": [
+            "1_w26",
+            "1_w2",
+            "1_w14"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 3,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "1_w16",
+            "1_w28",
+            "1_w19"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 888,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 890,
+          "top_ids": [
+            "1_w1",
+            "1_w16",
+            "1_w28"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 899,
+          "top_ids": [
+            "1_w27",
+            "1_w14",
+            "1_w22"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 3,
+          "rank_notags": 3,
+          "words": 875,
+          "top_ids": [
+            "1_w11",
+            "1_w24",
+            "1_w12"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 889,
+          "top_ids": [
+            "1_w5",
+            "1_w25",
+            "1_w21"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 885,
+          "top_ids": [
+            "1_w3",
+            "1_w17",
+            "1_w16"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 882,
+          "top_ids": [
+            "1_w20",
+            "1_w6",
+            "1_w7"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w8",
+            "1_w21",
+            "1_w7"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 873,
+          "top_ids": [
+            "1_w30",
+            "1_w29",
+            "1_w1"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w1",
+            "2_w4",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 896,
+          "top_ids": [
+            "2_w8",
+            "2_w9",
+            "2_w7"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 886,
+          "top_ids": [
+            "2_w10",
+            "2_w13",
+            "2_w11"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 847,
+          "top_ids": [
+            "2_w15",
+            "2_w16",
+            "2_w10"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 894,
+          "top_ids": [
+            "2_w9",
+            "2_w8",
+            "2_w10"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 852,
+          "top_ids": [
+            "2_w16",
+            "2_w13",
+            "2_w12"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 880,
+          "top_ids": [
+            "3_w3",
+            "3_w10",
+            "3_w11"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 878,
+          "top_ids": [
+            "3_w9",
+            "3_w1",
+            "3_w2"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 887,
+          "top_ids": [
+            "3_w0",
+            "3_w4",
+            "3_w2"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 885,
+          "top_ids": [
+            "3_w2",
+            "3_w3",
+            "3_w1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "3_w5",
+            "3_w3",
+            "3_w4"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 655,
+          "top_ids": [
+            "3_w12",
+            "3_w8",
+            "3_w11"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "3_w7",
+            "3_w8",
+            "3_w0"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w27",
+            "1_w7",
+            "1_w21"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 893,
+          "top_ids": [
+            "2_w0",
+            "2_w15",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w0",
+            "1_w11"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w15",
+            "2_w0"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w0"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "win300__bm25code",
+      "hit@1": 0.688,
+      "hit@3": 0.938,
+      "mrr@3": 0.786,
+      "hit@3_notags": 0.875,
+      "mean_words": 876.6,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 896,
+          "top_ids": [
+            "1_w11",
+            "1_w23",
+            "1_w18"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w14"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 0,
+          "rank_notags": 1,
+          "words": 893,
+          "top_ids": [
+            "1_w2",
+            "1_w1",
+            "1_w26"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 3,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "1_w16",
+            "1_w28",
+            "1_w19"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 888,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 869,
+          "top_ids": [
+            "1_w1",
+            "1_w30",
+            "1_w4"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 899,
+          "top_ids": [
+            "1_w27",
+            "1_w22",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 3,
+          "rank_notags": 3,
+          "words": 875,
+          "top_ids": [
+            "1_w11",
+            "1_w24",
+            "1_w12"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 886,
+          "top_ids": [
+            "1_w5",
+            "1_w25",
+            "1_w19"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w3",
+            "1_w17",
+            "1_w2"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 882,
+          "top_ids": [
+            "1_w6",
+            "1_w20",
+            "1_w7"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 3,
+          "rank_notags": 3,
+          "words": 890,
+          "top_ids": [
+            "1_w21",
+            "1_w7",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 873,
+          "top_ids": [
+            "1_w30",
+            "1_w1",
+            "1_w29"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w1",
+            "2_w2",
+            "2_w4"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 896,
+          "top_ids": [
+            "2_w8",
+            "2_w9",
+            "2_w7"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 886,
+          "top_ids": [
+            "2_w13",
+            "2_w10",
+            "2_w11"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "2_w15",
+            "2_w14",
+            "2_w10"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 894,
+          "top_ids": [
+            "2_w9",
+            "2_w10",
+            "2_w8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 852,
+          "top_ids": [
+            "2_w16",
+            "2_w13",
+            "2_w14"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 880,
+          "top_ids": [
+            "3_w3",
+            "3_w11",
+            "3_w10"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 878,
+          "top_ids": [
+            "3_w9",
+            "3_w1",
+            "3_w2"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 663,
+          "top_ids": [
+            "3_w0",
+            "3_w12",
+            "3_w8"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 885,
+          "top_ids": [
+            "3_w2",
+            "3_w3",
+            "3_w1"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "3_w5",
+            "3_w4",
+            "3_w3"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 3,
+          "rank_notags": 0,
+          "words": 885,
+          "top_ids": [
+            "3_w0",
+            "3_w1",
+            "3_w2"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "3_w7",
+            "3_w8",
+            "3_w0"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w27"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 893,
+          "top_ids": [
+            "2_w0",
+            "2_w15",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w0",
+            "1_w11"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w0"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "win300__hybrid",
+      "hit@1": 0.75,
+      "hit@3": 0.938,
+      "mrr@3": 0.833,
+      "hit@3_notags": 0.875,
+      "mean_words": 877.4,
+      "over_1500_words": false,
+      "queries": [
+        {
+          "query": "sarif output format",
+          "tool": "semgrep",
+          "expect": "--sarif",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 896,
+          "top_ids": [
+            "1_w11",
+            "1_w18",
+            "1_w23"
+          ]
+        },
+        {
+          "query": "json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w18"
+          ]
+        },
+        {
+          "query": "exclude paths",
+          "tool": "semgrep",
+          "expect": "--exclude",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 892,
+          "top_ids": [
+            "1_w19",
+            "1_w4",
+            "1_w23"
+          ]
+        },
+        {
+          "query": "only include some files",
+          "tool": "semgrep",
+          "expect": "--include",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 894,
+          "top_ids": [
+            "1_w19",
+            "1_w5",
+            "1_w13"
+          ]
+        },
+        {
+          "query": "filter by severity",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 888,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "fail with error code on findings",
+          "tool": "semgrep",
+          "expect": "--error",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 863,
+          "top_ids": [
+            "1_w30",
+            "1_w1",
+            "1_w12"
+          ]
+        },
+        {
+          "query": "disable metrics",
+          "tool": "semgrep",
+          "expect": "--metrics",
+          "rank": 2,
+          "rank_notags": 1,
+          "words": 899,
+          "top_ids": [
+            "1_w27",
+            "1_w8",
+            "1_w22"
+          ]
+        },
+        {
+          "query": "rule timeout",
+          "tool": "semgrep",
+          "expect": "--timeout",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 881,
+          "top_ids": [
+            "1_w12",
+            "1_w25",
+            "1_w23"
+          ]
+        },
+        {
+          "query": "write results to a file",
+          "tool": "semgrep",
+          "expect": "--output",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 890,
+          "top_ids": [
+            "1_w5",
+            "1_w19",
+            "1_w4"
+          ]
+        },
+        {
+          "query": "baseline commit",
+          "tool": "semgrep",
+          "expect": "--baseline-commit",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w3",
+            "1_w29",
+            "1_w17"
+          ]
+        },
+        {
+          "query": "parallel jobs",
+          "tool": "semgrep",
+          "expect": "--jobs",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 882,
+          "top_ids": [
+            "1_w7",
+            "1_w20",
+            "1_w6"
+          ]
+        },
+        {
+          "query": "max file size",
+          "tool": "semgrep",
+          "expect": "--max-target-bytes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 890,
+          "top_ids": [
+            "1_w22",
+            "1_w7",
+            "1_w8"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "semgrep",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 819,
+          "top_ids": [
+            "1_w30",
+            "1_w25",
+            "1_w0"
+          ]
+        },
+        {
+          "query": "select rules",
+          "tool": "ruff check",
+          "expect": "extend-select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w1",
+            "2_w4",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "apply unsafe fixes",
+          "tool": "ruff check",
+          "expect": "--unsafe-fixes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 896,
+          "top_ids": [
+            "2_w8",
+            "2_w9",
+            "2_w7"
+          ]
+        },
+        {
+          "query": "suppress a violation inline",
+          "tool": "ruff check",
+          "expect": "noqa",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 886,
+          "top_ids": [
+            "2_w13",
+            "2_w10",
+            "2_w11"
+          ]
+        },
+        {
+          "query": "add noqa comments automatically",
+          "tool": "ruff check",
+          "expect": "--add-noqa",
+          "rank": 3,
+          "rank_notags": 0,
+          "words": 889,
+          "top_ids": [
+            "2_w14",
+            "2_w10",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "ignore rules per file",
+          "tool": "ruff check",
+          "expect": "per-file-ignores",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w10",
+            "2_w14",
+            "2_w1"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff check",
+          "expect": "Exit codes",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 852,
+          "top_ids": [
+            "2_w16",
+            "2_w14",
+            "2_w13"
+          ]
+        },
+        {
+          "query": "line length",
+          "tool": "ruff format",
+          "expect": "line-length",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 883,
+          "top_ids": [
+            "3_w11",
+            "3_w3",
+            "3_w1"
+          ]
+        },
+        {
+          "query": "quote style",
+          "tool": "ruff format",
+          "expect": "quote-style",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 872,
+          "top_ids": [
+            "3_w9",
+            "3_w10",
+            "3_w1"
+          ]
+        },
+        {
+          "query": "check formatting without writing",
+          "tool": "ruff format",
+          "expect": "--check",
+          "rank": 1,
+          "rank_notags": 3,
+          "words": 656,
+          "top_ids": [
+            "3_w8",
+            "3_w4",
+            "3_w12"
+          ]
+        },
+        {
+          "query": "format code in docstrings",
+          "tool": "ruff format",
+          "expect": "docstring-code-format",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 887,
+          "top_ids": [
+            "3_w2",
+            "3_w3",
+            "3_w4"
+          ]
+        },
+        {
+          "query": "disable formatting for a block",
+          "tool": "ruff format",
+          "expect": "fmt: off",
+          "rank": 2,
+          "rank_notags": 3,
+          "words": 890,
+          "top_ids": [
+            "3_w4",
+            "3_w5",
+            "3_w6"
+          ]
+        },
+        {
+          "query": "tabs or spaces",
+          "tool": "ruff format",
+          "expect": "indent-style",
+          "rank": 1,
+          "rank_notags": 0,
+          "words": 883,
+          "top_ids": [
+            "3_w2",
+            "3_w1",
+            "3_w5"
+          ]
+        },
+        {
+          "query": "exit codes",
+          "tool": "ruff format",
+          "expect": "Exit codes",
+          "rank": 2,
+          "rank_notags": 1,
+          "words": 886,
+          "top_ids": [
+            "3_w8",
+            "3_w7",
+            "3_w1"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w4",
+            "2_w1",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 888,
+          "top_ids": [
+            "1_w7",
+            "1_w18",
+            "1_w28"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 895,
+          "top_ids": [
+            "2_w0",
+            "2_w2",
+            "2_w1"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 884,
+          "top_ids": [
+            "1_w2",
+            "1_w16",
+            "1_w12"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w4",
+            "2_w1",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 880,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w12"
+          ]
+        }
+      ]
+    }
+  ]
+}

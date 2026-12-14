@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+VENV_DIR="/root/ruff-venv"
+RUFF_BIN="${VENV_DIR}/bin/ruff"
+
+if [ ! -x "${RUFF_BIN}" ]; then
+    PYTHON_BIN=$(ls /root/python*/bin/python3 2>/dev/null | head -n 1 || true)
+    if [ -z "${PYTHON_BIN}" ]; then
+        PYTHON_BIN=$(command -v python3)
+    fi
+
+    "${PYTHON_BIN}" -m venv "${VENV_DIR}"
+    "${VENV_DIR}/bin/pip" install --quiet --disable-pip-version-check ruff
+fi
+
+if [ "$#" -eq 1 ]; then
+    exec "${VENV_DIR}/bin/python" -c 'import os, shlex, sys; os.execv(sys.argv[1], [sys.argv[1]] + shlex.split(sys.argv[2]))' "${RUFF_BIN}" "$1"
+fi
+
+exec "${RUFF_BIN}" "$@"

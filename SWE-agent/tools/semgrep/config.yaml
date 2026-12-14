@@ -1,0 +1,28 @@
+tools:
+  semgrep:
+    signature: "semgrep <semgrep_cli_arguments>"
+    docstring: >-
+      Run the Semgrep CLI locally against the current repository.
+
+      Pass any valid Semgrep CLI arguments after `semgrep`. Always specify an
+      explicit config with `-c` (e.g. `-c p/python` or a local `.yaml` file).
+      Do NOT use `-c auto` or `--config auto`.
+
+      Common uses:
+      - `semgrep --version`
+      - `semgrep scan -c p/python .`
+      - `semgrep scan -c p/python --json path/to/file.py`
+      - `semgrep scan -c rules.yaml --severity ERROR --json .`
+      - `semgrep scan -c p/python --sarif --output results.sarif .`
+
+      Use this after modifying code to check for security issues, unsafe
+      patterns, and rule violations. Inspect the relevant source locations
+      before treating a finding as a real defect.
+    arguments:
+      - name: semgrep_cli_arguments
+        type: string
+        description: >-
+          One or more arguments passed directly to the Semgrep CLI.
+          Always pass an explicit `-c` config (never `auto`).
+          For example: `scan -c p/python .` or `scan -c p/python --json path/to/file.py`
+        required: true

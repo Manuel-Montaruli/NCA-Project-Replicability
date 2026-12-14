@@ -1,0 +1,9 @@
+{
+  "openrouter/qwen/qwen3.8-flash": {
+    "max_tokens": 1000000,
+    "input_cost_per_token": 0.00000015,
+    "output_cost_per_token": 0.00000047,
+    "litellm_provider": "openrouter",
+    "mode": "chat"
+  }
+}

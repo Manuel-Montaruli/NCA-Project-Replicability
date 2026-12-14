@@ -1,0 +1,35 @@
+tools:
+  rag_tool:
+    signature: "rag_tool <rag_tool_arguments>"
+    docstring: >-
+      Query indexed CLI documentation (Semgrep CLI, Ruff linter, and Ruff formatter)
+      using a search index.
+
+      Pass valid `rag_tool` CLI arguments after `rag_tool`. Provide a search query
+      and optionally filter by tags (`--tags` / `-t`), adjust the result count
+      (`--top-k` / `-k`, default 3), request JSON (`--json`), or list valid tags
+      (`--list-tags`).
+
+      Available tag groups:
+      - `semgrep` (Semgrep CLI reference, scan/ci options, exit codes)
+      - `ruff,check` (Ruff linter rules, selection, configuration)
+      - `ruff,format` (Ruff formatter options, Black compatibility, configuration)
+
+      Common uses:
+      - `rag_tool --help`
+      - `rag_tool --list-tags`
+      - `rag_tool "sarif output format" --tags semgrep`
+      - `rag_tool "select and ignore rule codes" --tags ruff,check`
+      - `rag_tool "line length configuration" --tags ruff,format --top-k 5`
+      - `rag_tool "exit codes"`
+
+      Use this before guessing flags, configuration keys, or exit-code semantics
+      for `semgrep` or `ruff`.
+    arguments:
+      - name: rag_tool_arguments
+        type: string
+        description: >-
+          One or more arguments passed directly to the `rag_tool` CLI.
+          For example: `"sarif output" --tags semgrep`,
+          `"ignore rule codes" --tags ruff,check --top-k 5`, or `--list-tags`.
+        required: true
