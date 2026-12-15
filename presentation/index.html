@@ -26,42 +26,75 @@
     <svg id="sunflower" viewBox="0 0 720 720" class="fade" style="--d:200ms"></svg>
   </section>
 
-  <!-- 2 · setup -->
+  <!-- 2 · tools -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>01</b> Setup</div>
+    <h2 class="rv" style="--i:1">Two code-quality tools</h2>
+    <div class="tools">
+      <div class="tool rv" style="--i:2">
+        <div class="tk">Ruff</div>
+        <div class="tt">Python linter</div>
+        <div class="td">Checks style, unused code and error-prone patterns. Every finding is tagged with a rule code.</div>
+        <div class="term">
+          <div><span class="dim">$</span> ruff check app.py</div>
+          <div><span class="code">F401</span> `os` imported but unused</div>
+          <div><span class="code">UP031</span> Use format specifiers instead of percent format</div>
+        </div>
+      </div>
+      <div class="tool rv" style="--i:3">
+        <div class="tk">Semgrep</div>
+        <div class="tt">Pattern-based static analysis</div>
+        <div class="td">Matches code against rules written as code patterns, aimed at bugs and security issues.</div>
+        <div class="term">
+          <div><span class="dim">rule</span>&nbsp;&nbsp;pattern: <span class="code">eval(...)</span></div>
+          <div><span class="dim">code</span>&nbsp;&nbsp;result = <span class="code">eval(user_input)</span></div>
+          <div><span class="dim">→</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 finding</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap rv" style="--i:4; margin-top:34px">The agent can call both tools in both conditions · we run both on every patch to score it</div>
+  </section>
+
+  <!-- 3 · setup -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>01</b> Setup</div>
     <h2 class="rv" style="--i:1">Same agent. One difference.</h2>
     <div class="rv" style="--i:2; margin-top:auto"><svg id="diagram"></svg></div>
   </section>
 
-  <!-- 3 · numbers -->
+  <!-- 4 · numbers -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>01</b> Setup</div>
     <h2 class="rv" style="--i:1">The runs</h2>
     <div class="stats">
       <div class="stat rv" style="--i:2"><div class="n" data-to="100" id="n-tasks">100</div><div class="l">SWE-bench Verified tasks<br>per condition</div></div>
-      <div class="stat rv" style="--i:3"><div class="n sm">qwen3.8-flash</div><div class="l">small, low-cost model<br>via OpenRouter</div></div>
+      <div class="stat rv" style="--i:3"><div class="n sm">qwen3.8-flash</div><div class="l">model<br>via OpenRouter</div></div>
       <div class="stat rv" style="--i:4"><div class="n">$5</div><div class="l">budget<br>per task</div></div>
       <div class="stat rv" style="--i:5"><div class="n">$45</div><div class="l">budget<br>per run</div></div>
     </div>
   </section>
 
-  <!-- 4 · two lenses -->
+  <!-- 5 · two lenses -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>01</b> Setup</div>
     <h2 class="rv" style="--i:1">Two lenses on every patch</h2>
     <div class="lenses">
-      <div class="lens rv" style="--i:2">
-        <h3>Code quality <span>Ruff + Semgrep</span></h3>
+      <div class="lens q rv" style="--i:2">
+        <div class="lk">Code quality <span>Ruff + Semgrep</span></div>
+        <div class="lq">Does the patch add new issues?</div>
         <div class="diff" id="diff"></div>
+        <div class="lr"><span class="v warn">+1 introduced finding</span><span class="tag">lower is better <span class="ar">↓</span></span></div>
       </div>
-      <div class="lens rv" style="--i:3">
-        <h3>Function <span>SWE-bench harness</span></h3>
+      <div class="lens f rv" style="--i:3">
+        <div class="lk">Pass rate <span>SWE-bench harness</span></div>
+        <div class="lq">Does the patch fix the issue?</div>
         <div class="tests" id="tests"></div>
+        <div class="lr"><span class="v good">Resolved ✓</span><span class="tag">higher is better <span class="ar">↑</span></span></div>
       </div>
     </div>
   </section>
 
-  <!-- 5 · exclusion -->
+  <!-- 6 · exclusion -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>01</b> Setup</div>
     <h2 class="rv" style="--i:1">Out of LLM credits</h2>
@@ -74,14 +107,14 @@
     </div>
   </section>
 
-  <!-- 6 · divider -->
+  <!-- 7 · divider -->
   <section class="slide s-div">
     <div class="k rv" style="--i:0"><b>02</b> Function</div>
     <h2 class="rv" style="--i:1">Does the patch work?</h2>
     <div class="num rv" style="--i:2">02</div>
   </section>
 
-  <!-- 7 · resolved -->
+  <!-- 8 · resolved -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>02</b> Function</div>
     <div class="head">
@@ -91,19 +124,12 @@
     <div class="row2" id="waffles"></div>
   </section>
 
-  <!-- 8 · paired -->
+  <!-- 9 · paired -->
   <section class="slide">
     <div class="k rv" style="--i:0"><b>02</b> Function</div>
     <h2 class="rv" style="--i:1">Task by task</h2>
     <div class="sub rv" style="--i:2" id="paired-sub"></div>
     <div class="clusters" id="clusters"></div>
-  </section>
-
-  <!-- 9 · exit -->
-  <section class="slide">
-    <div class="k rv" style="--i:0"><b>02</b> Function</div>
-    <h2 class="rv" style="--i:1">How runs end</h2>
-    <div class="rv" style="--i:2; margin-top:auto"><svg id="exits"></svg></div>
   </section>
 
   <!-- 10 · divider -->
@@ -140,46 +166,19 @@
     </div>
   </section>
 
-  <!-- 14 · rules -->
+  <!-- future work -->
   <section class="slide">
-    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
-    <div class="head">
-      <h2 class="rv" style="--i:1">Which rules</h2>
-      <div class="tag rv" style="--i:2">per 100 patches</div>
-    </div>
-    <div class="rv" style="--i:3; margin-top:auto"><svg id="rules"></svg></div>
-  </section>
-
-  <!-- 15 · quality × outcome -->
-  <section class="slide">
-    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
-    <h2 class="rv" style="--i:1">Failing patches are messier</h2>
-    <div class="rv" style="--i:2; margin-top:auto"><svg id="dumbbell"></svg></div>
-  </section>
-
-  <!-- 16 · takeaways -->
-  <section class="slide">
-    <div class="k rv" style="--i:0"><b>04</b> Takeaways</div>
-    <h2 class="rv" style="--i:1">What docs changed</h2>
-    <div class="take" id="take"></div>
-  </section>
-
-  <!-- 17 · future -->
-  <section class="slide">
-    <div class="k rv" style="--i:0"><b>04</b> Next</div>
+    <div class="k rv" style="--i:0"><b>04</b> Future work</div>
     <h2 class="rv" style="--i:1">Future work</h2>
     <div class="future">
-      <div class="f rv" style="--i:2"><svg id="fw1" width="200" height="200"></svg><div class="t">Larger model</div></div>
-      <div class="f rv" style="--i:3"><svg id="fw2" width="200" height="200"></svg><div class="t">More budget</div></div>
-      <div class="f rv" style="--i:4"><svg id="fw3" width="200" height="200"></svg><div class="t">Many more tasks</div></div>
+      <div class="f rv" style="--i:2"><svg id="fw1"></svg><div class="t">More budget</div><div class="d">per task and per run</div></div>
+      <div class="f rv" style="--i:3"><svg id="fw2"></svg><div class="t">Many more tasks</div><div class="d">beyond the first 100 SWE-bench Verified tasks</div></div>
     </div>
   </section>
 
-  <!-- 18 · end -->
+  <!-- end -->
   <section class="slide s-end">
-    <div class="k rv" style="--i:0">Replicability</div>
     <h1 class="rv" style="--i:1">Thank you</h1>
-    <div class="repo rv" style="--i:2"><span>github.com/</span>Manuel-Montaruli/NCA-Project-Replicability</div>
   </section>
 
   <div class="foot">

@@ -99,17 +99,15 @@ function buildDiagram() {
 }
 
 function buildLenses() {
-  const lines = [
-    [0.62], [0.44, "pre"], [0.7], [0.3], [0.58, null, true], [0.66, "intro", true], [0.4, null, true], [0.52], [0.36],
-  ];
+  // [bar width, finding on this line, added by the patch]
+  const lines = [[0.62], [0.44, "pre"], [0.7], [0.3], [0.58, null, true], [0.66, "intro", true], [0.4, null, true], [0.52]];
   document.getElementById("diff").innerHTML = lines.map(([w, f, add]) => `
     <div class="ln${add ? " add" : ""}"><span class="sg">${add ? "+" : ""}</span><i style="width:${w * 100}%"></i>
-      ${f ? `<span class="fx ${f === "intro" ? "intro" : ""}"><span class="dot"></span>${f === "intro" ? "introduced" : "pre-existing"}</span>` : "<span></span>"}
+      ${f ? `<span class="fx ${f}"><span class="dot"></span>${f === "intro" ? "introduced" : "pre-existing"}</span>` : "<span></span>"}
     </div>`).join("");
-  const rows = [["FAIL_TO_PASS", "✗ → ✓", 0.7], ["FAIL_TO_PASS", "✗ → ✓", 0.5], ["PASS_TO_PASS", "✓ → ✓", 0.8], ["PASS_TO_PASS", "✓ → ✓", 0.6], ["PASS_TO_PASS", "✓ → ✓", 0.72]];
-  document.getElementById("tests").innerHTML = rows.map(([g, s, w]) =>
-    `<div class="row"><span class="grp">${g}</span><i style="width:${w * 100}%"></i><span class="st">${s}</span></div>`).join("") +
-    `<div class="verdict">Resolved <span>all pass</span></div>`;
+  const rows = [["FAIL_TO_PASS", "✗", 0.7], ["FAIL_TO_PASS", "✗", 0.5], ["PASS_TO_PASS", "✓", 0.8], ["PASS_TO_PASS", "✓", 0.6], ["PASS_TO_PASS", "✓", 0.72]];
+  document.getElementById("tests").innerHTML = rows.map(([g, before, w]) =>
+    `<div class="row"><span class="grp">${g}</span><i style="width:${w * 100}%"></i><span class="st"><span class="${before === "✗" ? "bad" : "dim"}">${before}</span> → <span class="ok">✓</span></span></div>`).join("");
 }
 
 function buildExclusion() {
@@ -202,44 +200,6 @@ function buildPaired() {
   pv.style.setProperty("--i", 8);
   pv.innerHTML = `<div class="bignum">${fmtP(P.mcnemar_exact_p).replace("p = ", "p&thinsp;=&thinsp;")}</div><div class="cap" style="margin-top:22px">exact McNemar · ${P.only_doc.length + P.only_no_doc.length} discordant tasks</div>`;
   host.append(pv);
-}
-
-const EXIT_LABEL = {
-  "submitted": "submitted",
-  "submitted (exit_cost)": "auto-submitted · cost limit",
-  "submitted (exit_command_timeout)": "auto-submitted · timeout",
-  "submitted (exit_error)": "auto-submitted · error",
-  "exit_cost": "cost limit · no patch",
-};
-function buildExits() {
-  const order = D.exit_status_order.filter(s => COND.some(c => C(c).exit_status_shares[s]));
-  const alpha = [1, 0.62, 0.38, 0.24, 0.12];
-  const W = 1620, x0 = 230, bw = W - x0, bh = 96;
-  const svg = size(document.getElementById("exits"), W, 470);
-  COND.forEach((c, ri) => {
-    const y = 20 + ri * 150;
-    const lab = S("g", { transform: `translate(0 ${y + bh / 2})` }, svg);
-    mark(lab, c, 14, 0, c === "doc" ? 11 : 10);
-    S("text", { x: 44, y: 8, class: "ink", text: c, style: "font-size:26px" }, lab);
-    let x = x0;
-    order.forEach((s, si) => {
-      const v = C(c).exit_status_shares[s] || 0;
-      if (!v) return;
-      const w = v * bw;
-      const g = S("g", {}, svg);
-      S("rect", { x: x + 2, y, width: Math.max(w - 4, 2), height: bh, rx: 10, class: "grow-x f-" + CLS[c], "fill-opacity": alpha[si], d_: ri * 200 + si * 120 }, g);
-      if (w > 90) S("text", { x: x + 22, y: y + bh / 2 + 9, class: "fade " + (si < 2 ? "" : "ink"), text: pct(v, 0), style: `font-size:26px; fill:${si < 2 ? "var(--bg)" : "var(--ink)"}`, d_: 900 + si * 120 }, g);
-      x += w;
-    });
-  });
-  // legend, three per row
-  order.forEach((s, si) => {
-    const lx = x0 + (si % 3) * 470, ly = 340 + Math.floor(si / 3) * 46;
-    const g = S("g", { class: "fade", d_: 1200 + si * 80 }, svg);
-    S("rect", { x: lx, y: ly, width: 22, height: 22, rx: 5, class: "f-ink", "fill-opacity": alpha[si] }, g);
-    S("text", { x: lx + 34, y: ly + 18, text: EXIT_LABEL[s] || s }, g);
-  });
-  S("text", { x: x0, y: 462, text: "share of each condition's trajectories", class: "fade", d_: 1500 }, svg);
 }
 
 function pairedBars(svgId, rows, opts) {
@@ -337,87 +297,13 @@ function buildScatter() {
   S("text", {}, svg);
 }
 
-const RULE_DESC = {
-  UP031: "printf-style % formatting",
-  CPY001: "missing copyright notice",
-  RUF012: "mutable class attribute",
-  E402: "import not at top of file",
-  E401: "multiple imports on one line",
-  F401: "unused import",
-  UP032: "format() instead of f-string",
-  B018: "useless expression",
-  I001: "unsorted imports",
-  RUF059: "unused unpacked variable",
-  BLE001: "blind except",
-};
-function buildRules() {
-  const per100 = c => {
-    const n = C(c).derived.n, all = C(c).introduced_codes_all;
-    return Object.fromEntries(Object.entries(all).map(([k, v]) => [k, (100 * v) / n]));
-  };
-  const P = Object.fromEntries(COND.map(c => [c, per100(c)]));
-  const codes = [...new Set(COND.flatMap(c => Object.keys(P[c])))]
-    .sort((a, b) => (P.doc[b] || 0) + (P.no_doc[b] || 0) - (P.doc[a] || 0) - (P.no_doc[a] || 0))
-    .slice(0, 7);
-  const max = Math.max(...codes.flatMap(k => COND.map(c => P[c][k] || 0))) * 1.06;
-  pairedBars("rules", codes.map(k => {
-    const [tool, id] = k.split(":");
-    const short = tool === "semgrep" ? id.split(".").pop() : id;
-    return { label: short, sub: RULE_DESC[short] || tool, values: { doc: P.doc[k] || 0, no_doc: P.no_doc[k] || 0 }, fmt: x => (x ? x.toFixed(1) : "0"), max };
-  }), { rh: 96, bh: 26, gapB: 6, labelSize: 28, valSize: 22, x0: 520, x1: 1480 });
-}
-
-function buildDumbbell() {
-  const W = 1620, H = 470, x0 = 300, x1 = 1560, key = "introduced_per_100_changed_lines";
-  const vals = COND.flatMap(c => ["resolved", "unresolved"].map(s => C(c).quality_by_test_status[s][key]));
-  const xmax = Math.ceil(Math.max(...vals) / 2) * 2 + 1;
-  const X = v => x0 + (v / xmax) * (x1 - x0);
-  const svg = size(document.getElementById("dumbbell"), W, H);
-  for (let t = 0; t <= xmax; t += 1) {
-    S("line", { x1: X(t), x2: X(t), y1: 30, y2: 370, stroke: "var(--faint)", "stroke-width": 1.5 }, svg);
-    S("text", { x: X(t), y: 410, "text-anchor": "middle", text: t }, svg);
-  }
-  S("text", { x: x1, y: 460, "text-anchor": "end", text: "introduced findings per 100 changed lines" }, svg);
-  COND.forEach((c, ri) => {
-    const y = 120 + ri * 170, q = C(c).quality_by_test_status;
-    const a = X(q.resolved[key]), b = X(q.unresolved[key]);
-    const lab = S("g", { transform: `translate(0 ${y})` }, svg);
-    mark(lab, c, 14, 0, c === "doc" ? 11 : 10);
-    S("text", { x: 44, y: 9, class: "ink", text: c, style: "font-size:28px" }, lab);
-    S("line", { x1: a, x2: b, y1: y, y2: y, class: "draw s-" + CLS[c], "stroke-width": 6, "stroke-linecap": "round", pathLength: 1, d_: 300 + ri * 200 }, svg);
-    mark(svg, c, a, y, 17, "pop", 200 + ri * 200);
-    const h = S("g", { class: "pop", d_: 1100 + ri * 200 }, svg);
-    if (c === "doc") S("circle", { cx: b, cy: y, r: 17, fill: "var(--bg)", "stroke-width": 5, class: "s-doc" }, h);
-    else S("rect", { x: b - 15, y: y - 15, width: 30, height: 30, transform: `rotate(45 ${b} ${y})`, fill: "var(--bg)", "stroke-width": 5, class: "s-nodoc" }, h);
-    for (const [x, s, v] of [[a, "resolved", q.resolved], [b, "unresolved", q.unresolved]]) {
-      S("text", { x, y: y - 36, "text-anchor": "middle", class: "ink big fade", text: fix(v[key]), style: "font-size:34px", d_: 1300 + ri * 200 }, svg);
-      S("text", { x, y: y + 52, "text-anchor": "middle", class: "fade", text: `${s} · n=${v.n}`, style: "font-size:18px", d_: 1400 + ri * 200 }, svg);
-    }
-  });
-}
-
-function buildTakeaways() {
-  const t = c => C(c).tests.resolved_rate * 100, m = c => C(c).derived.mean_introduced_findings, r = c => C(c).spearman_changed_lines_vs_introduced.rho;
-  const vs = (f, d) => `<span class="c-doc">${f("doc").toFixed(d)}</span><span class="vs">vs</span><span class="c-nodoc">${f("no_doc").toFixed(d)}</span>`;
-  const items = [
-    [vs(t, 1), "No significant difference in function", `% resolved · ${fmtP(D.paired_tests.mcnemar_exact_p)}`],
-    [vs(m, 2), "More introduced findings with docs", "mean per scored patch"],
-    [vs(r, 2), "Bigger patches, more findings", "Spearman ρ, both p < 0.01"],
-  ];
-  document.getElementById("take").innerHTML = items.map(([n, tt, d], i) =>
-    `<div class="rv" style="--i:${2 + i}"><div class="n" style="font-size:92px">${n}</div><div class="t">${tt}</div><div class="d">${d}</div></div>`).join("");
-}
-
 function buildFuture() {
-  // larger model: nested squares
-  const a = document.getElementById("fw1");
-  [40, 80, 120, 160].forEach((s, i) => S("rect", { x: 100 - s / 2, y: 180 - s, width: s, height: s, rx: 10, fill: "none", stroke: i === 3 ? "var(--ink)" : "var(--line)", "stroke-width": 3, class: "pop", d_: 300 + i * 160 }, a));
   // more budget: rising columns
-  const b = document.getElementById("fw2");
-  [40, 70, 110, 160].forEach((h, i) => S("rect", { x: 22 + i * 42, y: 180 - h, width: 30, height: h, rx: 6, class: "grow-y " + (i === 3 ? "f-ink" : "f-line"), d_: 400 + i * 140 }, b));
+  const b = size(document.getElementById("fw1"), 420, 340);
+  [70, 130, 200, 300].forEach((h, i) => S("rect", { x: 20 + i * 100, y: 340 - h, width: 80, height: h, rx: 12, class: "grow-y " + (i === 3 ? "f-ink" : "f-line"), d_: 400 + i * 140 }, b));
   // many more tasks: dense dot field
-  const c = document.getElementById("fw3");
-  for (let i = 0; i < 100; i++) S("circle", { cx: 19 + (i % 10) * 18, cy: 19 + Math.floor(i / 10) * 18, r: 5.5, class: "pop " + (i < 10 ? "f-ink" : "f-line"), d_: 500 + i * 9 }, c);
+  const c = size(document.getElementById("fw2"), 420, 340);
+  for (let i = 0; i < 160; i++) S("circle", { cx: 21 + (i % 16) * 25.2, cy: 22 + Math.floor(i / 16) * 33, r: 8, class: "pop " + (i < 16 ? "f-ink" : "f-line"), d_: 500 + i * 6 }, c);
 }
 
 // ---------------------------------------------------------------- count-up
@@ -499,8 +385,8 @@ addEventListener("hashchange", () => go((parseInt(location.hash.slice(1), 10) ||
   }
   document.querySelectorAll("[data-glyph]").forEach(e => e.replaceWith(glyphSVG(e.dataset.glyph, 22)));
   setCount("n-tasks", C("no_doc").tests.counts.submitted, 0);
-  [buildTitle, buildDiagram, buildLenses, buildExclusion, buildWaffles, buildPaired, buildExits, buildMetrics,
-    buildHist, buildScatter, buildRules, buildDumbbell, buildTakeaways, buildFuture].forEach(f => f());
+  [buildTitle, buildDiagram, buildLenses, buildExclusion, buildWaffles, buildPaired, buildMetrics,
+    buildHist, buildScatter, buildFuture].forEach(f => f());
   // wait briefly for the web fonts, but never block the deck when offline
   if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).catch(() => {});
   go((parseInt(location.hash.slice(1), 10) || 1) - 1);
