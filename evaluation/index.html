@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch quality — doc vs no_doc</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff;
+    --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230;
+    --good: #006c10; --bad: #c2302f;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624;
+      --good: #53c556; --bad: #eb6263;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page); color: var(--text-primary);
+    min-height: 100vh; padding: 32px 24px 64px;
+  }
+  main { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 16px; }
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 20px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 8px 0 4px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sw.dia { transform: rotate(45deg) scale(.85); border-radius: 1px; }
+  .sw.dot { border-radius: 50%; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .tile .k { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+  .tile .row { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0; font-size: 13px; color: var(--text-secondary); }
+  .tile .row b { font-size: 22px; color: var(--text-primary); font-weight: 600; }
+  .tile .delta { font-size: 12px; margin-top: 8px; color: var(--text-secondary); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  th:first-child, td:first-child { text-align: left; }
+  td.cond { font-weight: 600; }
+  .scroll { max-height: 480px; overflow: auto; }
+  .scroll thead th { position: sticky; top: 0; background: var(--surface-1); cursor: pointer; }
+  .controls { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; flex-wrap: wrap; }
+  input[type=text], select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: inherit; }
+  .tick { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .axis-title { fill: var(--text-secondary); font-size: 12px; }
+  .vlabel { fill: var(--text-primary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .catlabel { fill: var(--text-primary); font-size: 12px; }
+  #tip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5;
+  }
+  #tip .t { font-weight: 600; margin-bottom: 2px; }
+  #loader { display: none; }
+  .err { color: var(--bad); }
+  .dir { display: inline-block; font-size: 11px; font-weight: 500; color: var(--text-secondary); border: 1px solid var(--axis);
+         border-radius: 999px; padding: 0 7px; line-height: 17px; white-space: nowrap; vertical-align: middle; margin-left: 6px; }
+  .spearman { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .spearman .tile b { font-size: 22px; }
+  .note { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+  code { font-size: 12px; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>Patch quality: doc (RAG) vs no_doc</h1>
+  <p class="sub" id="meta">Loading <code>results.json</code>…</p>
+
+  <div class="card" id="loader">
+    <p class="err">Could not load <code>results.json</code> automatically (the page is probably opened via <code>file://</code>).</p>
+    <p class="note">Start a server with <code>python3 -m http.server -d evaluation 8000</code> and open <code>http://localhost:8000</code>, or select the file manually:</p>
+    <input type="file" id="file" accept=".json">
+  </div>
+
+  <div id="app" hidden>
+    <div class="legend" id="legend-top"></div>
+    <section class="tiles" id="tiles" style="margin-bottom:20px"></section>
+
+    <div class="card">
+      <h2>Raw metrics per condition</h2>
+      <p class="sub">Only instances with status <code>ok</code> (patch applied and linted).</p>
+      <div id="raw-table"></div>
+    </div>
+
+    <div class="card">
+      <h2>Changed lines vs introduced findings, per instance</h2>
+      <p class="sub">X: <code>changed_python_lines</code> · Y: <code>changed_line_finding_count</code>. Each point is one instance with status ok.</p>
+      <div class="controls">
+        <label><input type="checkbox" id="logscale" checked> Log scale (log(1+x))</label>
+        <label><input type="checkbox" id="show-doc" checked> doc</label>
+        <label><input type="checkbox" id="show-nodoc" checked> no_doc</label>
+      </div>
+      <div class="legend" id="legend-scatter"></div>
+      <div id="scatter"></div>
+      <h2 style="margin-top:20px">Spearman correlation: changed lines vs introduced findings</h2>
+      <p class="sub" style="margin:0">Rank correlation over the points above (ok instances), two-sided p-value. <span class="dir">descriptive: closer to 0 = findings independent of patch size</span></p>
+      <div class="spearman" id="spearman"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Count per exit_status</h2>
+        <p class="sub">From <code>traj_state_*.txt</code>, all 100 instances per condition.</p>
+        <div class="legend" id="legend-exit"></div>
+        <div id="exit-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Patch scoring outcome</h2>
+        <p class="sub"><code>ok</code> = patch applied and linted · <code>missing_patch</code> = no patch produced · <code>error</code> = scoring failed.</p>
+        <div class="legend" id="legend-patch"></div>
+        <div id="patch-chart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Paired comparison (instances ok in both conditions)</h2>
+      <p class="sub" id="paired-sub"></p>
+      <div id="paired-table"></div>
+    </div>
+
+    <div class="card">
+      <h2>Most frequent rules among introduced findings</h2>
+      <p class="sub">Count of findings on changed lines, by <code>tool:code</code> (top 12 across both conditions). <span class="dir">↓ lower is better</span></p>
+      <div class="legend" id="legend-codes"></div>
+      <div id="codes-chart"></div>
+    </div>
+
+    <div class="card">
+      <h2>Per-instance detail</h2>
+      <div class="controls">
+        <input type="text" id="filter" placeholder="Filter instance…">
+        <span id="count"></span>
+        <span class="dir">lines: neutral</span><span class="dir">introduced, total: ↓ lower is better</span><span class="dir">exit: submitted ↑, others ↓</span>
+      </div>
+      <div class="scroll" id="inst-table"></div>
+    </div>
+
+    <details class="card"><summary>Metric definitions</summary><div id="notes" class="note"></div></details>
+  </div>
+</main>
+<div id="tip"></div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const COND_STYLE = {
+  doc:    { color: "var(--series-1)", shape: "dot", label: "doc (RAG)" },
+  no_doc: { color: "var(--series-2)", shape: "dia", label: "no_doc" },
+};
+let DATA;
+
+const fmt = (v, d = 2) => v == null ? "—" : (Number.isInteger(v) ? String(v) : v.toFixed(d));
+const pct = v => v == null ? "—" : (100 * v).toFixed(1) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+// ---------- metric direction ----------
+const DIR_TEXT = { lower: "↓ lower is better", higher: "↑ higher is better", neutral: "neutral: patch size, not good/bad",
+                   corr: "descriptive: closer to 0 = findings independent of patch size" };
+const dirTag = d => `<span class="dir">${DIR_TEXT[d]}</span>`;
+const EXIT_DIR = s => s === "submitted" ? "higher" : "lower";
+const PATCH_DIR = s => s === "ok" ? "higher" : "lower";
+function betterOf(dir, va, vb, a, b) {
+  if (dir === "neutral" || va == null || vb == null || va === vb) return va === vb ? " · tie" : "";
+  const aWins = dir === "lower" ? va < vb : va > vb;
+  return ` · better: <b>${COND_STYLE[aWins ? a : b].label}</b>`;
+}
+
+// ---------- tooltip ----------
+const tip = document.getElementById("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.style.display = "none";
+
+function legend(id, conds) {
+  document.getElementById(id).innerHTML = conds.map(c =>
+    `<span><i class="sw ${COND_STYLE[c].shape}" style="background:${COND_STYLE[c].color}"></i>${COND_STYLE[c].label}</span>`).join("");
+}
+
+function niceTicks(max, count = 5) {
+  if (max <= 0) return [0, 1];
+  const raw = max / count, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const ticks = [];
+  for (let v = 0; v <= max + step * 1e-9; v += step) ticks.push(+v.toFixed(10));
+  if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
+  return ticks;
+}
+
+// ---------- tiles ----------
+function renderTiles() {
+  const [a, b] = DATA.conditions_order;
+  const D = c => DATA.conditions[c].derived;
+  const tiles = [
+    { k: "Mean introduced findings (changed lines)", f: d => d.mean_introduced_findings, f2: v => fmt(v, 2), dir: "lower" },
+    { k: "Ratio of means: introduced / total", f: d => d.ratio_of_means_introduced_over_total, f2: pct, dir: "lower" },
+    { k: "Mean of per-instance ratios introduced / total", f: d => d.mean_of_ratios_introduced_over_total, f2: pct, dir: "lower" },
+    { k: "Introduced findings per 100 changed lines", f: d => d.introduced_per_100_changed_lines, f2: v => fmt(v, 2), dir: "lower" },
+    { k: "Instances with ≥1 introduced finding", f: d => d.share_instances_with_introduced_findings, f2: pct, dir: "lower" },
+    { k: "Instances scored (status ok)", f: d => d.n, f2: v => String(v), dir: "higher" },
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(t => {
+    const va = t.f(D(a)), vb = t.f(D(b));
+    const diff = va - vb;
+    const rel = vb ? (diff / vb) * 100 : null;
+    const sign = diff > 0 ? "+" : "";
+    return `<div class="tile"><div class="k">${t.k}<br>${dirTag(t.dir).replace('class="dir"', 'class="dir" style="margin:4px 0 0"')}</div>
+      ${[a, b].map((c, i) => `<div class="row"><span><i class="sw ${COND_STYLE[c].shape}" style="background:${COND_STYLE[c].color}"></i> ${COND_STYLE[c].label}</span><b>${t.f2(i ? vb : va)}</b></div>`).join("")}
+      <div class="delta">${COND_STYLE[a].label} vs ${COND_STYLE[b].label}: ${sign}${t.f2 === pct ? (diff * 100).toFixed(1) + " pp" : fmt(diff, 2)}${rel != null ? ` (${sign}${rel.toFixed(0)}%)` : ""}${betterOf(t.dir, va, vb, a, b)}</div></div>`;
+  }).join("");
+}
+
+// ---------- raw table ----------
+function renderRaw() {
+  const metrics = [
+    ["total_finding_count", "Total findings (changed files)", "lower"],
+    ["changed_line_finding_count", "Introduced findings (changed lines)", "lower"],
+    ["changed_python_lines", "Changed Python lines", "neutral"],
+  ];
+  let h = `<table><thead><tr><th>Metric</th><th>Condition</th><th>n</th><th>Sum</th><th>Mean</th><th>Median</th><th>Std</th><th>Min</th><th>Max</th></tr></thead><tbody>`;
+  for (const [m, label, dir] of metrics) {
+    DATA.conditions_order.forEach((c, i) => {
+      const s = DATA.conditions[c].raw[m];
+      h += `<tr><td>${i ? "" : label + "<br>" + dirTag(dir).replace('class="dir"', 'class="dir" style="margin:2px 0 0"')}</td><td class="cond"><i class="sw ${COND_STYLE[c].shape}" style="background:${COND_STYLE[c].color}"></i> ${COND_STYLE[c].label}</td>
+        <td>${s.n}</td><td>${fmt(s.sum)}</td><td>${fmt(s.mean)}</td><td>${fmt(s.median, 1)}</td><td>${fmt(s.std)}</td><td>${fmt(s.min)}</td><td>${fmt(s.max)}</td></tr>`;
+    });
+  }
+  document.getElementById("raw-table").innerHTML = h + "</tbody></table>";
+}
+
+// ---------- scatter ----------
+function renderScatter() {
+  const host = document.getElementById("scatter");
+  host.innerHTML = "";
+  const log = document.getElementById("logscale").checked;
+  const visible = { doc: document.getElementById("show-doc").checked, no_doc: document.getElementById("show-nodoc").checked };
+  const W = 1000, H = 440, m = { l: 56, r: 20, t: 12, b: 48 };
+  const pts = [];
+  for (const c of DATA.conditions_order) {
+    for (const i of DATA.conditions[c].instances) {
+      if (i.status !== "ok") continue;
+      pts.push({ c, x: i.changed_python_lines, y: i.changed_line_finding_count, i });
+    }
+  }
+  const tr = v => log ? Math.log1p(v) : v;
+  const maxX = Math.max(...pts.map(p => p.x)), maxY = Math.max(...pts.map(p => p.y));
+  let xt, yt;
+  if (log) {
+    const lt = mx => [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].filter((v, k, arr) => v <= mx || arr[k - 1] < mx);
+    xt = lt(maxX); yt = lt(maxY);
+  } else { xt = niceTicks(maxX, 8); yt = niceTicks(maxY, 6); }
+  const x0 = tr(xt[0]), x1 = tr(xt[xt.length - 1]), y0 = tr(yt[0]), y1 = tr(yt[yt.length - 1]);
+  const sx = v => m.l + (tr(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const sy = v => H - m.b - (tr(v) - y0) / (y1 - y0) * (H - m.t - m.b);
+
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Scatter plot of changed lines vs introduced findings" }, host);
+  for (const v of yt) {
+    el("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = v;
+  }
+  for (const v of xt) {
+    el("line", { x1: sx(v), x2: sx(v), y1: H - m.b, y2: H - m.b + 4, stroke: "var(--axis)" }, svg);
+    el("text", { x: sx(v), y: H - m.b + 18, "text-anchor": "middle", class: "tick" }, svg).textContent = v;
+  }
+  el("text", { x: (W + m.l) / 2, y: H - 6, "text-anchor": "middle", class: "axis-title" }, svg).textContent = "Changed Python lines";
+  const yl = el("text", { x: 0, y: 0, "text-anchor": "middle", class: "axis-title", transform: `translate(14 ${(H - m.b + m.t) / 2}) rotate(-90)` }, svg);
+  yl.textContent = "Introduced findings";
+
+  // per-condition mean reference (dashed horizontal)
+  const means = DATA.conditions_order.map(c => DATA.conditions[c].derived.mean_introduced_findings);
+  for (const [ci, c] of DATA.conditions_order.entries()) {
+    if (!visible[c]) continue;
+    const mean = means[ci];
+    const above = mean >= Math.max(...means);  // higher mean labelled above its line, lower below
+    el("line", { x1: m.l, x2: W - m.r, y1: sy(mean), y2: sy(mean), stroke: COND_STYLE[c].color, "stroke-width": 1.5, "stroke-dasharray": "5 4", opacity: .8 }, svg);
+    el("text", { x: W - m.r - 4, y: sy(mean) + (above ? -6 : 14), "text-anchor": "end", class: "tick" }, svg).textContent = `mean ${COND_STYLE[c].label}: ${fmt(mean)}`;
+  }
+
+  const g = el("g", {}, svg);
+  for (const p of pts) {
+    if (!visible[p.c]) continue;
+    const cx = sx(p.x), cy = sy(p.y), st = COND_STYLE[p.c];
+    const attrs = { fill: st.color, stroke: "var(--surface-1)", "stroke-width": 2, "fill-opacity": .85 };
+    const node = st.shape === "dot"
+      ? el("circle", { cx, cy, r: 5, ...attrs }, g)
+      : el("rect", { x: cx - 4.5, y: cy - 4.5, width: 9, height: 9, transform: `rotate(45 ${cx} ${cy})`, ...attrs }, g);
+    const hit = el("circle", { cx, cy, r: 10, fill: "transparent" }, g);
+    const html = `<div class="t">${esc(p.i.instance)}</div>${st.label} · ${esc(p.i.exit_status)}<br>Changed lines: <b>${p.x}</b><br>Introduced findings: <b>${p.y}</b><br>Total findings: ${p.i.total_finding_count}`;
+    hit.addEventListener("mousemove", e => { showTip(e, html); node.setAttribute("r", 7); });
+    hit.addEventListener("mouseleave", () => { hideTip(); node.setAttribute("r", 5); });
+  }
+}
+
+function renderSpearman() {
+  const strength = r => { const a = Math.abs(r); return a < .1 ? "negligible" : a < .3 ? "weak" : a < .5 ? "moderate" : a < .7 ? "strong" : "very strong"; };
+  const fp = p => p == null ? "—" : p < 1e-4 ? p.toExponential(1) : p.toFixed(4);
+  document.getElementById("spearman").innerHTML = DATA.conditions_order.map(c => {
+    const s = DATA.conditions[c].spearman_changed_lines_vs_introduced;
+    if (!s || s.rho == null) return `<div class="tile"><div class="k">${COND_STYLE[c].label}</div>not computable (n=${s?.n ?? 0})</div>`;
+    const sig = s.p_value < 0.05;
+    return `<div class="tile"><div class="k"><i class="sw ${COND_STYLE[c].shape}" style="background:${COND_STYLE[c].color}"></i> ${COND_STYLE[c].label}</div>
+      <div class="row"><span>ρ (rho)</span><b>${s.rho.toFixed(3)}</b></div>
+      <div class="row"><span>p-value</span><span>${fp(s.p_value)}</span></div>
+      <div class="row"><span>n</span><span>${s.n}</span></div>
+      <div class="delta">${strength(s.rho)} ${s.rho >= 0 ? "positive" : "negative"} monotonic relationship · ${sig ? "significant at α = 0.05" : "not significant at α = 0.05"}</div></div>`;
+  }).join("");
+}
+
+// ---------- grouped horizontal bars ----------
+function groupedBars(hostId, categories, valueOf, opts = {}) {
+  const host = document.getElementById(hostId);
+  host.innerHTML = "";
+  const conds = DATA.conditions_order;
+  const labelW = opts.labelW ?? 220, W = opts.width ?? 560, bh = 12, gap = 2, groupGap = 14;
+  const groupH = conds.length * bh + (conds.length - 1) * gap;
+  const H = categories.length * (groupH + groupGap) + 24;  // groupH (26) fits a label + one sub-line
+  const max = Math.max(1, ...categories.flatMap(cat => conds.map(c => valueOf(c, cat))));
+  const ticks = niceTicks(max, 4);
+  const plotW = W - labelW - 40;
+  const sx = v => labelW + v / ticks[ticks.length - 1] * plotW;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
+  for (const t of ticks) {
+    el("line", { x1: sx(t), x2: sx(t), y1: 0, y2: H - 20, stroke: t === 0 ? "var(--axis)" : "var(--grid)" }, svg);
+    el("text", { x: sx(t), y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = t;
+  }
+  categories.forEach((cat, gi) => {
+    const gy = gi * (groupH + groupGap) + 4;
+    const sub = opts.catSub ? opts.catSub(cat) : null;
+    el("text", { x: labelW - 10, y: gy + groupH / 2 + (sub ? -2 : 4), "text-anchor": "end", class: "catlabel" }, svg).textContent = opts.catLabel ? opts.catLabel(cat) : cat;
+    if (sub) el("text", { x: labelW - 10, y: gy + groupH / 2 + 11, "text-anchor": "end", class: "tick" }, svg).textContent = sub;
+    conds.forEach((c, ci) => {
+      const v = valueOf(c, cat), y = gy + ci * (bh + gap), w = Math.max(0, sx(v) - sx(0));
+      // rounded data-end, square at the baseline
+      const r = Math.min(4, w / 2, bh / 2);
+      const d = w <= 0 ? "" : `M${sx(0)},${y} H${sx(0) + w - r} Q${sx(0) + w},${y} ${sx(0) + w},${y + r} V${y + bh - r} Q${sx(0) + w},${y + bh} ${sx(0) + w - r},${y + bh} H${sx(0)} Z`;
+      if (d) el("path", { d, fill: COND_STYLE[c].color }, svg);
+      el("text", { x: sx(0) + w + 6, y: y + bh - 2, class: "vlabel" }, svg).textContent = v;
+      const hit = el("rect", { x: labelW, y: y - 1, width: plotW + 30, height: bh + 2, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => showTip(e, `<div class="t">${esc(cat)}</div>${COND_STYLE[c].label}: <b>${v}</b>${opts.tipExtra ? opts.tipExtra(c, cat, v) : ""}`));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+  });
+}
+
+function renderExit() {
+  const cats = DATA.exit_status_order;
+  const total = c => Object.values(DATA.conditions[c].exit_status_counts).reduce((a, b) => a + b, 0);
+  groupedBars("exit-chart", cats, (c, s) => DATA.conditions[c].exit_status_counts[s] ?? 0,
+    { catSub: s => DIR_TEXT[EXIT_DIR(s)],
+      tipExtra: (c, s, v) => ` (${(100 * v / total(c)).toFixed(0)}% of ${total(c)})<br>${DIR_TEXT[EXIT_DIR(s)]}` });
+}
+function renderPatch() {
+  const cats = ["ok", "missing_patch", "error", "not_scored"].filter(s => DATA.conditions_order.some(c => DATA.conditions[c].patch_status_counts[s]));
+  groupedBars("patch-chart", cats, (c, s) => DATA.conditions[c].patch_status_counts[s] ?? 0, { labelW: 160, catSub: s => DIR_TEXT[PATCH_DIR(s)], tipExtra: (c, s) => `<br>${DIR_TEXT[PATCH_DIR(s)]}` });
+}
+function renderCodes() {
+  const tally = {};
+  for (const c of DATA.conditions_order) for (const [code, n] of DATA.conditions[c].top_introduced_codes) tally[code] = (tally[code] ?? 0) + n;
+  const cats = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0]);
+  const lookup = c => Object.fromEntries(DATA.conditions[c].top_introduced_codes);
+  const L = Object.fromEntries(DATA.conditions_order.map(c => [c, lookup(c)]));
+  groupedBars("codes-chart", cats, (c, code) => L[c][code] ?? 0, { width: 1000, labelW: 260 });
+}
+
+// ---------- paired ----------
+function renderPaired() {
+  const P = DATA.paired;
+  document.getElementById("paired-sub").textContent =
+    `${P.n} instances scored ok in both conditions: a like-for-like comparison that removes the effect of different missing/failed patches.`;
+  const rows = [
+    ["Mean changed lines", "mean_changed_python_lines", v => fmt(v), "neutral"],
+    ["Mean total findings", "mean_total_findings", v => fmt(v), "lower"],
+    ["Mean introduced findings", "mean_introduced_findings", v => fmt(v), "lower"],
+    ["Ratio of means introduced / total", "ratio_of_means_introduced_over_total", pct, "lower"],
+    ["Mean of ratios introduced / total", "mean_of_ratios_introduced_over_total", pct, "lower"],
+    ["Introduced per 100 changed lines", "introduced_per_100_changed_lines", v => fmt(v), "lower"],
+    ["% instances with ≥1 introduced", "share_instances_with_introduced_findings", pct, "lower"],
+  ];
+  const [a, b] = DATA.conditions_order;
+  let h = `<table><thead><tr><th>Metric</th><th>${COND_STYLE[a].label}</th><th>${COND_STYLE[b].label}</th><th>Δ (${COND_STYLE[a].label} − ${COND_STYLE[b].label})</th><th>Direction</th><th>Better</th></tr></thead><tbody>`;
+  for (const [label, k, f, dir] of rows) {
+    const va = P.metrics[a][k], vb = P.metrics[b][k];
+    const d = va - vb;
+    h += `<tr><td>${label}</td><td>${f(va)}</td><td>${f(vb)}</td><td>${f === pct ? (d > 0 ? "+" : "") + (100 * d).toFixed(1) + " pp" : (d > 0 ? "+" : "") + fmt(d)}</td><td>${dirTag(dir)}</td><td>${betterOf(dir, va, vb, a, b).replace(" · better: ", "").replace(" · ", "") || "—"}</td></tr>`;
+  }
+  document.getElementById("paired-table").innerHTML = h + "</tbody></table>";
+}
+
+// ---------- instance table ----------
+let sortKey = "instance", sortDir = 1;
+function renderInstances() {
+  const [a, b] = DATA.conditions_order;
+  const byName = {};
+  for (const c of [a, b]) for (const i of DATA.conditions[c].instances) (byName[i.instance] ??= {})[c] = i;
+  const q = document.getElementById("filter").value.toLowerCase();
+  let rows = Object.entries(byName).filter(([n]) => n.toLowerCase().includes(q));
+  const cols = [
+    ["instance", "Instance", (n) => n],
+    ...[a, b].flatMap(c => [
+      [`${c}.exit_status`, `exit (${c})`, (n, r) => r[c]?.exit_status ?? "—"],
+      [`${c}.status`, `status (${c})`, (n, r) => r[c]?.status ?? "—"],
+      [`${c}.lines`, `lines (${c})`, (n, r) => r[c]?.changed_python_lines],
+      [`${c}.intro`, `introduced (${c})`, (n, r) => r[c]?.changed_line_finding_count],
+      [`${c}.total`, `total (${c})`, (n, r) => r[c]?.total_finding_count],
+    ]),
+  ];
+  const col = cols.find(c => c[0] === sortKey);
+  rows.sort((x, y) => {
+    const vx = col[2](x[0], x[1]), vy = col[2](y[0], y[1]);
+    if (vx == null) return 1; if (vy == null) return -1;
+    return (vx > vy ? 1 : vx < vy ? -1 : 0) * sortDir;
+  });
+  document.getElementById("count").textContent = `${rows.length} instances · click a header to sort`;
+  let h = `<table><thead><tr>${cols.map(c => `<th data-k="${c[0]}">${c[1]}${c[0] === sortKey ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>`;
+  for (const [n, r] of rows) {
+    h += `<tr>${cols.map(c => { const v = c[2](n, r); const err = c[0].endsWith(".status") && r[c[0].split(".")[0]]?.error;
+      return `<td${err ? ` title="${esc(err)}"` : ""}>${v == null ? "—" : esc(v)}</td>`; }).join("")}</tr>`;
+  }
+  const host = document.getElementById("inst-table");
+  host.innerHTML = h + "</tbody></table>";
+  host.querySelectorAll("th").forEach(th => th.onclick = () => {
+    sortDir = th.dataset.k === sortKey ? -sortDir : 1; sortKey = th.dataset.k; renderInstances();
+  });
+}
+
+// ---------- boot ----------
+function render(data) {
+  DATA = data;
+  document.getElementById("loader").style.display = "none";
+  document.getElementById("app").hidden = false;
+  document.getElementById("meta").textContent =
+    `Generated ${new Date(data.generated_at).toLocaleString()} · sources: ` +
+    data.conditions_order.map(c => `${data.sources[c].patch_quality}, ${data.sources[c].traj_state}`).join(" · ");
+  const conds = data.conditions_order;
+  ["legend-top", "legend-scatter", "legend-exit", "legend-patch", "legend-codes"].forEach(id => legend(id, conds));
+  document.getElementById("notes").innerHTML = Object.entries(data.notes).map(([k, v]) => `<p><b>${esc(k)}</b>: ${esc(v)}</p>`).join("");
+  renderTiles(); renderRaw(); renderScatter(); renderSpearman(); renderExit(); renderPatch(); renderPaired(); renderCodes(); renderInstances();
+}
+
+["logscale", "show-doc", "show-nodoc"].forEach(id => document.getElementById(id).addEventListener("change", renderScatter));
+document.getElementById("filter").addEventListener("input", renderInstances);
+document.getElementById("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (f) render(JSON.parse(await f.text()));
+});
+
+fetch("results.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => { document.getElementById("loader").style.display = "block"; document.getElementById("meta").textContent = ""; });
+</script>
+</body>
+</html>

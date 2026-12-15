@@ -1,0 +1,2334 @@
+{
+  "generated_at": "2026-12-15T16:57:31+00:00",
+  "sources": {
+    "doc": {
+      "patch_quality": "patch_quality_doc.json",
+      "traj_state": "traj_state_doc.txt"
+    },
+    "no_doc": {
+      "patch_quality": "patch_quality_no_doc.json",
+      "traj_state": "traj_state_no_doc.txt"
+    }
+  },
+  "notes": {
+    "introduced_findings": "changed_line_finding_count: findings whose reported line is an added/modified line of the patch",
+    "raw_and_derived_scope": "Computed only over instances with status == ok (patch applied and linted)",
+    "ratio_of_means": "mean(introduced) / mean(total) over ok instances (equals sum/sum)",
+    "mean_of_ratios": "average of per-instance introduced/total, instances with total > 0 only",
+    "paired": "Same metrics restricted to instances that are ok in both conditions",
+    "spearman": "Spearman rho between changed_python_lines and changed_line_finding_count over ok instances; two-sided p-value from the t-distribution (n-2 df), equivalent to scipy.stats.spearmanr"
+  },
+  "conditions_order": [
+    "doc",
+    "no_doc"
+  ],
+  "exit_status_order": [
+    "submitted",
+    "submitted (exit_command_timeout)",
+    "submitted (exit_cost)",
+    "submitted (exit_error)",
+    "exit_cost",
+    "exit_error"
+  ],
+  "conditions": {
+    "doc": {
+      "label": "doc",
+      "run_name": "qwen-3-8-flash-openrouter-doc-test-100",
+      "patch_summary": {
+        "total_instances": 100,
+        "successful": 86,
+        "errors": 2,
+        "missing_patch": 12
+      },
+      "patch_status_counts": {
+        "ok": 86,
+        "missing_patch": 12,
+        "error": 2
+      },
+      "exit_status_counts": {
+        "submitted": 55,
+        "submitted (exit_cost)": 23,
+        "exit_cost": 1,
+        "submitted (exit_command_timeout)": 2,
+        "submitted (exit_error)": 8,
+        "exit_error": 11
+      },
+      "raw": {
+        "total_finding_count": {
+          "n": 86,
+          "sum": 3613,
+          "mean": 42.01162790697674,
+          "median": 28.5,
+          "std": 40.11380697789625,
+          "min": 0,
+          "max": 162
+        },
+        "changed_line_finding_count": {
+          "n": 86,
+          "sum": 151,
+          "mean": 1.755813953488372,
+          "median": 0.0,
+          "std": 5.818704214982066,
+          "min": 0,
+          "max": 52
+        },
+        "changed_python_lines": {
+          "n": 86,
+          "sum": 4389,
+          "mean": 51.03488372093023,
+          "median": 32.0,
+          "std": 71.07633802914567,
+          "min": 1,
+          "max": 520
+        }
+      },
+      "derived": {
+        "n": 86,
+        "mean_introduced_findings": 1.755813953488372,
+        "mean_total_findings": 42.01162790697674,
+        "ratio_of_means_introduced_over_total": 0.0417935233877664,
+        "mean_of_ratios_introduced_over_total": 0.07520275742796169,
+        "n_with_findings": 83,
+        "introduced_per_100_changed_lines": 3.440419229892914,
+        "share_instances_with_introduced_findings": 0.4883720930232558
+      },
+      "spearman_changed_lines_vs_introduced": {
+        "n": 86,
+        "rho": 0.4211130256342333,
+        "p_value": 5.40149760375653e-05,
+        "method": "Spearman rank correlation, average ranks for ties, two-sided p-value via t-distribution with n-2 df"
+      },
+      "top_introduced_codes": [
+        [
+          "ruff:UP031",
+          39
+        ],
+        [
+          "ruff:CPY001",
+          29
+        ],
+        [
+          "ruff:RUF012",
+          13
+        ],
+        [
+          "ruff:E402",
+          11
+        ],
+        [
+          "ruff:E401",
+          8
+        ],
+        [
+          "ruff:UP032",
+          6
+        ],
+        [
+          "ruff:B018",
+          5
+        ],
+        [
+          "ruff:F401",
+          4
+        ],
+        [
+          "ruff:I001",
+          4
+        ],
+        [
+          "ruff:RUF059",
+          4
+        ],
+        [
+          "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse",
+          2
+        ],
+        [
+          "ruff:UP017",
+          2
+        ],
+        [
+          "ruff:PIE808",
+          2
+        ],
+        [
+          "ruff:SIM117",
+          2
+        ],
+        [
+          "ruff:RUF100",
+          2
+        ]
+      ],
+      "top_total_codes": [
+        [
+          "ruff:UP031",
+          1507
+        ],
+        [
+          "ruff:RUF012",
+          524
+        ],
+        [
+          "ruff:UP032",
+          236
+        ],
+        [
+          "ruff:I001",
+          146
+        ],
+        [
+          "ruff:RUF059",
+          111
+        ],
+        [
+          "ruff:UP030",
+          60
+        ],
+        [
+          "ruff:SIM117",
+          58
+        ],
+        [
+          "ruff:SIM102",
+          44
+        ],
+        [
+          "semgrep:python.django.security.audit.custom-expression-as-sql.custom-expression-as-sql",
+          44
+        ],
+        [
+          "ruff:BLE001",
+          38
+        ],
+        [
+          "ruff:CPY001",
+          38
+        ],
+        [
+          "ruff:RUF061",
+          37
+        ],
+        [
+          "ruff:RUF015",
+          37
+        ],
+        [
+          "semgrep:python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+          37
+        ],
+        [
+          "ruff:B006",
+          36
+        ]
+      ],
+      "instances": [
+        {
+          "instance": "astropy__astropy-12907",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 47,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13033",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 29,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13236",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 35,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 45,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13398",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 365,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 23,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13453",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 21,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13579",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 45,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13977",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 176,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 29,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14096",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 26,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14182",
+          "status": "missing_patch",
+          "exit_status": "exit_cost",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "astropy__astropy-14309",
+          "status": "error",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "Ruff failed (exit 2): warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'extend-ignore' -> 'lint.extend-ignore'\n  - 'select' -> 'lint.select'\n  - 'unfixable' -> 'lint.unfixable'\n  "
+        },
+        {
+          "instance": "astropy__astropy-14365",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 73,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 5,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14369",
+          "status": "error",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "Ruff failed (exit 2): warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'extend-ignore' -> 'lint.extend-ignore'\n  - 'select' -> 'lint.select'\n  - 'unfixable' -> 'lint.unfixable'\n  "
+        },
+        {
+          "instance": "astropy__astropy-14508",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 57,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 68,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14539",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 119,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 38,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14598",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 520,
+          "changed_line_finding_count": 52,
+          "total_finding_count": 67,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14995",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 71,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 9,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7166",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 176,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 32,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7336",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 27,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 35,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7606",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 102,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7671",
+          "status": "ok",
+          "exit_status": "submitted (exit_command_timeout)",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-8707",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 104,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 107,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-8872",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 31,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 69,
+          "error": null
+        },
+        {
+          "instance": "django__django-10097",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 1,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "django__django-10554",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 58,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 103,
+          "error": null
+        },
+        {
+          "instance": "django__django-10880",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 28,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "django__django-10914",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 2,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 40,
+          "error": null
+        },
+        {
+          "instance": "django__django-10973",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 17,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "django__django-10999",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-11066",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 53,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "django__django-11087",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 77,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 10,
+          "error": null
+        },
+        {
+          "instance": "django__django-11095",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 70,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 123,
+          "error": null
+        },
+        {
+          "instance": "django__django-11099",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 7,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "django__django-11119",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "django__django-11133",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 17,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 53,
+          "error": null
+        },
+        {
+          "instance": "django__django-11138",
+          "status": "ok",
+          "exit_status": "submitted (exit_command_timeout)",
+          "changed_python_lines": 76,
+          "changed_line_finding_count": 12,
+          "total_finding_count": 155,
+          "error": null
+        },
+        {
+          "instance": "django__django-11141",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 30,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 20,
+          "error": null
+        },
+        {
+          "instance": "django__django-11149",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 82,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 96,
+          "error": null
+        },
+        {
+          "instance": "django__django-11163",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 15,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-11179",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 11,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 8,
+          "error": null
+        },
+        {
+          "instance": "django__django-11206",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 10,
+          "error": null
+        },
+        {
+          "instance": "django__django-11211",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 74,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 59,
+          "error": null
+        },
+        {
+          "instance": "django__django-11239",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 42,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "django__django-11265",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 25,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 35,
+          "error": null
+        },
+        {
+          "instance": "django__django-11276",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 47,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 156,
+          "error": null
+        },
+        {
+          "instance": "django__django-11292",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 18,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 19,
+          "error": null
+        },
+        {
+          "instance": "django__django-11299",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 39,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 37,
+          "error": null
+        },
+        {
+          "instance": "django__django-11333",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 31,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 61,
+          "error": null
+        },
+        {
+          "instance": "django__django-11400",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 121,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 98,
+          "error": null
+        },
+        {
+          "instance": "django__django-11433",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 52,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-11451",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 15,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 12,
+          "error": null
+        },
+        {
+          "instance": "django__django-11477",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 15,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 34,
+          "error": null
+        },
+        {
+          "instance": "django__django-11490",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 4,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 66,
+          "error": null
+        },
+        {
+          "instance": "django__django-11532",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 23,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 21,
+          "error": null
+        },
+        {
+          "instance": "django__django-11551",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 78,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 109,
+          "error": null
+        },
+        {
+          "instance": "django__django-11555",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 32,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 72,
+          "error": null
+        },
+        {
+          "instance": "django__django-11603",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 59,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "django__django-11728",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 18,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 3,
+          "error": null
+        },
+        {
+          "instance": "django__django-11734",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 28,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "django__django-11740",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 18,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 42,
+          "error": null
+        },
+        {
+          "instance": "django__django-11749",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 39,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 22,
+          "error": null
+        },
+        {
+          "instance": "django__django-11790",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 5,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 25,
+          "error": null
+        },
+        {
+          "instance": "django__django-11815",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 56,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 45,
+          "error": null
+        },
+        {
+          "instance": "django__django-11820",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 32,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 94,
+          "error": null
+        },
+        {
+          "instance": "django__django-11848",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 34,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 26,
+          "error": null
+        },
+        {
+          "instance": "django__django-11880",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 35,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 28,
+          "error": null
+        },
+        {
+          "instance": "django__django-11885",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 53,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 17,
+          "error": null
+        },
+        {
+          "instance": "django__django-11951",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 36,
+          "error": null
+        },
+        {
+          "instance": "django__django-11964",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "django__django-11999",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 72,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 55,
+          "error": null
+        },
+        {
+          "instance": "django__django-12039",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 51,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 27,
+          "error": null
+        },
+        {
+          "instance": "django__django-12050",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 25,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 33,
+          "error": null
+        },
+        {
+          "instance": "django__django-12125",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 106,
+          "changed_line_finding_count": 8,
+          "total_finding_count": 85,
+          "error": null
+        },
+        {
+          "instance": "django__django-12143",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 21,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 104,
+          "error": null
+        },
+        {
+          "instance": "django__django-12155",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 58,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 8,
+          "error": null
+        },
+        {
+          "instance": "django__django-12193",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 33,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 42,
+          "error": null
+        },
+        {
+          "instance": "django__django-12209",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 67,
+          "error": null
+        },
+        {
+          "instance": "django__django-12262",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 40,
+          "error": null
+        },
+        {
+          "instance": "django__django-12273",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 48,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-12276",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 18,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "django__django-12304",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 7,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 3,
+          "error": null
+        },
+        {
+          "instance": "django__django-12308",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 13,
+          "error": null
+        },
+        {
+          "instance": "django__django-12325",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 37,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "django__django-12406",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 61,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 162,
+          "error": null
+        },
+        {
+          "instance": "django__django-12419",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-12663",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-12708",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 99,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 73,
+          "error": null
+        },
+        {
+          "instance": "django__django-12713",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 47,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 123,
+          "error": null
+        },
+        {
+          "instance": "django__django-12741",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-12754",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 84,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-12774",
+          "status": "ok",
+          "exit_status": "submitted (exit_error)",
+          "changed_python_lines": 11,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 25,
+          "error": null
+        },
+        {
+          "instance": "django__django-12858",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-12965",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13012",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13023",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13028",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13033",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13089",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13109",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13112",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-13121",
+          "status": "missing_patch",
+          "exit_status": "exit_error",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        }
+      ]
+    },
+    "no_doc": {
+      "label": "no_doc",
+      "run_name": "qwen-3-8-flash-openrouter-no-doc-test-100",
+      "patch_summary": {
+        "total_instances": 100,
+        "successful": 95,
+        "errors": 2,
+        "missing_patch": 3
+      },
+      "patch_status_counts": {
+        "ok": 95,
+        "error": 2,
+        "missing_patch": 3
+      },
+      "exit_status_counts": {
+        "submitted": 66,
+        "submitted (exit_cost)": 29,
+        "exit_cost": 3,
+        "submitted (exit_command_timeout)": 2
+      },
+      "raw": {
+        "total_finding_count": {
+          "n": 95,
+          "sum": 4342,
+          "mean": 45.705263157894734,
+          "median": 34,
+          "std": 39.98852859024685,
+          "min": 0,
+          "max": 162
+        },
+        "changed_line_finding_count": {
+          "n": 95,
+          "sum": 96,
+          "mean": 1.0105263157894737,
+          "median": 0,
+          "std": 2.013226144097785,
+          "min": 0,
+          "max": 12
+        },
+        "changed_python_lines": {
+          "n": 95,
+          "sum": 4464,
+          "mean": 46.98947368421052,
+          "median": 33,
+          "std": 49.392585957736465,
+          "min": 1,
+          "max": 364
+        }
+      },
+      "derived": {
+        "n": 95,
+        "mean_introduced_findings": 1.0105263157894737,
+        "mean_total_findings": 45.705263157894734,
+        "ratio_of_means_introduced_over_total": 0.022109626900046062,
+        "mean_of_ratios_introduced_over_total": 0.03871801000672501,
+        "n_with_findings": 92,
+        "introduced_per_100_changed_lines": 2.150537634408602,
+        "share_instances_with_introduced_findings": 0.4105263157894737
+      },
+      "spearman_changed_lines_vs_introduced": {
+        "n": 95,
+        "rho": 0.33066747216607323,
+        "p_value": 0.001064645162732994,
+        "method": "Spearman rank correlation, average ranks for ties, two-sided p-value via t-distribution with n-2 df"
+      },
+      "top_introduced_codes": [
+        [
+          "ruff:UP031",
+          39
+        ],
+        [
+          "ruff:RUF012",
+          11
+        ],
+        [
+          "ruff:F401",
+          7
+        ],
+        [
+          "ruff:I001",
+          6
+        ],
+        [
+          "ruff:B018",
+          5
+        ],
+        [
+          "ruff:BLE001",
+          5
+        ],
+        [
+          "ruff:UP032",
+          4
+        ],
+        [
+          "ruff:RUF059",
+          4
+        ],
+        [
+          "ruff:SIM201",
+          2
+        ],
+        [
+          "ruff:TRY201",
+          1
+        ],
+        [
+          "ruff:SIM401",
+          1
+        ],
+        [
+          "ruff:PLC0206",
+          1
+        ],
+        [
+          "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse",
+          1
+        ],
+        [
+          "ruff:FURB157",
+          1
+        ],
+        [
+          "semgrep:python.django.security.audit.avoid-mark-safe.avoid-mark-safe",
+          1
+        ]
+      ],
+      "top_total_codes": [
+        [
+          "ruff:UP031",
+          1923
+        ],
+        [
+          "ruff:RUF012",
+          543
+        ],
+        [
+          "ruff:UP032",
+          285
+        ],
+        [
+          "ruff:I001",
+          164
+        ],
+        [
+          "semgrep:python.django.security.audit.custom-expression-as-sql.custom-expression-as-sql",
+          124
+        ],
+        [
+          "ruff:RUF059",
+          114
+        ],
+        [
+          "ruff:UP030",
+          59
+        ],
+        [
+          "ruff:SIM102",
+          58
+        ],
+        [
+          "semgrep:python.django.security.audit.query-set-extra.avoid-query-set-extra",
+          56
+        ],
+        [
+          "ruff:BLE001",
+          54
+        ],
+        [
+          "semgrep:python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+          50
+        ],
+        [
+          "semgrep:python.lang.security.deserialization.pickle.avoid-pickle",
+          48
+        ],
+        [
+          "ruff:SIM117",
+          45
+        ],
+        [
+          "ruff:B006",
+          39
+        ],
+        [
+          "ruff:B018",
+          39
+        ]
+      ],
+      "instances": [
+        {
+          "instance": "astropy__astropy-12907",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 99,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13033",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 24,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13236",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 36,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 91,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13398",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 364,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13453",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 55,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13579",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 101,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 7,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-13977",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 190,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 30,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14096",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 20,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 26,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14182",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 59,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14309",
+          "status": "error",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "Ruff failed (exit 2): warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'extend-ignore' -> 'lint.extend-ignore'\n  - 'select' -> 'lint.select'\n  - 'unfixable' -> 'lint.unfixable'\n  "
+        },
+        {
+          "instance": "astropy__astropy-14365",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 49,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 5,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14369",
+          "status": "error",
+          "exit_status": "submitted",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "Ruff failed (exit 2): warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'extend-ignore' -> 'lint.extend-ignore'\n  - 'select' -> 'lint.select'\n  - 'unfixable' -> 'lint.unfixable'\n  "
+        },
+        {
+          "instance": "astropy__astropy-14508",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 26,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 68,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14539",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 170,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 38,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14598",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 46,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 15,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-14995",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 74,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 9,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7166",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 44,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 32,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7336",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 72,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 36,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7606",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 21,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 103,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-7671",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 147,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 10,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-8707",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 83,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 106,
+          "error": null
+        },
+        {
+          "instance": "astropy__astropy-8872",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 34,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 50,
+          "error": null
+        },
+        {
+          "instance": "django__django-10097",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 1,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "django__django-10554",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 56,
+          "changed_line_finding_count": 12,
+          "total_finding_count": 14,
+          "error": null
+        },
+        {
+          "instance": "django__django-10880",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 23,
+          "error": null
+        },
+        {
+          "instance": "django__django-10914",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 23,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 59,
+          "error": null
+        },
+        {
+          "instance": "django__django-10973",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 18,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "django__django-10999",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-11066",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 45,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "django__django-11087",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 77,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 10,
+          "error": null
+        },
+        {
+          "instance": "django__django-11095",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 43,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 123,
+          "error": null
+        },
+        {
+          "instance": "django__django-11099",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 7,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 4,
+          "error": null
+        },
+        {
+          "instance": "django__django-11119",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 14,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 6,
+          "error": null
+        },
+        {
+          "instance": "django__django-11133",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 17,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 52,
+          "error": null
+        },
+        {
+          "instance": "django__django-11138",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 76,
+          "changed_line_finding_count": 12,
+          "total_finding_count": 155,
+          "error": null
+        },
+        {
+          "instance": "django__django-11141",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 30,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 20,
+          "error": null
+        },
+        {
+          "instance": "django__django-11149",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 82,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 96,
+          "error": null
+        },
+        {
+          "instance": "django__django-11163",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 17,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-11179",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 14,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 8,
+          "error": null
+        },
+        {
+          "instance": "django__django-11206",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 10,
+          "error": null
+        },
+        {
+          "instance": "django__django-11211",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 64,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 58,
+          "error": null
+        },
+        {
+          "instance": "django__django-11239",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 42,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 0,
+          "error": null
+        },
+        {
+          "instance": "django__django-11265",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 16,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 34,
+          "error": null
+        },
+        {
+          "instance": "django__django-11276",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 42,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 155,
+          "error": null
+        },
+        {
+          "instance": "django__django-11292",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 66,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 20,
+          "error": null
+        },
+        {
+          "instance": "django__django-11299",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 52,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 36,
+          "error": null
+        },
+        {
+          "instance": "django__django-11333",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 31,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 61,
+          "error": null
+        },
+        {
+          "instance": "django__django-11400",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 103,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 90,
+          "error": null
+        },
+        {
+          "instance": "django__django-11433",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 46,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-11451",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 24,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 12,
+          "error": null
+        },
+        {
+          "instance": "django__django-11477",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 56,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 38,
+          "error": null
+        },
+        {
+          "instance": "django__django-11490",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 16,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 66,
+          "error": null
+        },
+        {
+          "instance": "django__django-11532",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 19,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 15,
+          "error": null
+        },
+        {
+          "instance": "django__django-11551",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 91,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 109,
+          "error": null
+        },
+        {
+          "instance": "django__django-11555",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 5,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 66,
+          "error": null
+        },
+        {
+          "instance": "django__django-11603",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 42,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 35,
+          "error": null
+        },
+        {
+          "instance": "django__django-11728",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 33,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 3,
+          "error": null
+        },
+        {
+          "instance": "django__django-11734",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 32,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 105,
+          "error": null
+        },
+        {
+          "instance": "django__django-11740",
+          "status": "missing_patch",
+          "exit_status": "exit_cost",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-11749",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 49,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "django__django-11790",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 3,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 15,
+          "error": null
+        },
+        {
+          "instance": "django__django-11815",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 37,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 43,
+          "error": null
+        },
+        {
+          "instance": "django__django-11820",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 17,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 94,
+          "error": null
+        },
+        {
+          "instance": "django__django-11848",
+          "status": "ok",
+          "exit_status": "submitted (exit_command_timeout)",
+          "changed_python_lines": 29,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 22,
+          "error": null
+        },
+        {
+          "instance": "django__django-11880",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 24,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 28,
+          "error": null
+        },
+        {
+          "instance": "django__django-11885",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 55,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 17,
+          "error": null
+        },
+        {
+          "instance": "django__django-11951",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 22,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 34,
+          "error": null
+        },
+        {
+          "instance": "django__django-11964",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 10,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 3,
+          "error": null
+        },
+        {
+          "instance": "django__django-11999",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 92,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 57,
+          "error": null
+        },
+        {
+          "instance": "django__django-12039",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 122,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 29,
+          "error": null
+        },
+        {
+          "instance": "django__django-12050",
+          "status": "ok",
+          "exit_status": "submitted (exit_command_timeout)",
+          "changed_python_lines": 25,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 33,
+          "error": null
+        },
+        {
+          "instance": "django__django-12125",
+          "status": "missing_patch",
+          "exit_status": "exit_cost",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-12143",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 31,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 104,
+          "error": null
+        },
+        {
+          "instance": "django__django-12155",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 15,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 18,
+          "error": null
+        },
+        {
+          "instance": "django__django-12193",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 27,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 42,
+          "error": null
+        },
+        {
+          "instance": "django__django-12209",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 62,
+          "error": null
+        },
+        {
+          "instance": "django__django-12262",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 34,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 41,
+          "error": null
+        },
+        {
+          "instance": "django__django-12273",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 60,
+          "error": null
+        },
+        {
+          "instance": "django__django-12276",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 9,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 24,
+          "error": null
+        },
+        {
+          "instance": "django__django-12304",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 26,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 3,
+          "error": null
+        },
+        {
+          "instance": "django__django-12308",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 60,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 13,
+          "error": null
+        },
+        {
+          "instance": "django__django-12325",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 47,
+          "changed_line_finding_count": 2,
+          "total_finding_count": 149,
+          "error": null
+        },
+        {
+          "instance": "django__django-12406",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 64,
+          "changed_line_finding_count": 5,
+          "total_finding_count": 162,
+          "error": null
+        },
+        {
+          "instance": "django__django-12419",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 1,
+          "error": null
+        },
+        {
+          "instance": "django__django-12663",
+          "status": "missing_patch",
+          "exit_status": "exit_cost",
+          "changed_python_lines": null,
+          "changed_line_finding_count": null,
+          "total_finding_count": null,
+          "error": "No output patch file found for this trajectory."
+        },
+        {
+          "instance": "django__django-12708",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 87,
+          "changed_line_finding_count": 4,
+          "total_finding_count": 32,
+          "error": null
+        },
+        {
+          "instance": "django__django-12713",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 33,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 110,
+          "error": null
+        },
+        {
+          "instance": "django__django-12741",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 74,
+          "error": null
+        },
+        {
+          "instance": "django__django-12754",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 141,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 17,
+          "error": null
+        },
+        {
+          "instance": "django__django-12774",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 11,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 25,
+          "error": null
+        },
+        {
+          "instance": "django__django-12858",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 48,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 63,
+          "error": null
+        },
+        {
+          "instance": "django__django-12965",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 8,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 69,
+          "error": null
+        },
+        {
+          "instance": "django__django-13012",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 39,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 54,
+          "error": null
+        },
+        {
+          "instance": "django__django-13023",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 14,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 52,
+          "error": null
+        },
+        {
+          "instance": "django__django-13028",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 83,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 122,
+          "error": null
+        },
+        {
+          "instance": "django__django-13033",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 52,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 70,
+          "error": null
+        },
+        {
+          "instance": "django__django-13089",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 28,
+          "changed_line_finding_count": 3,
+          "total_finding_count": 57,
+          "error": null
+        },
+        {
+          "instance": "django__django-13109",
+          "status": "ok",
+          "exit_status": "submitted",
+          "changed_python_lines": 31,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 79,
+          "error": null
+        },
+        {
+          "instance": "django__django-13112",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 5,
+          "changed_line_finding_count": 1,
+          "total_finding_count": 73,
+          "error": null
+        },
+        {
+          "instance": "django__django-13121",
+          "status": "ok",
+          "exit_status": "submitted (exit_cost)",
+          "changed_python_lines": 13,
+          "changed_line_finding_count": 0,
+          "total_finding_count": 41,
+          "error": null
+        }
+      ]
+    }
+  },
+  "paired": {
+    "n": 84,
+    "instances": [
+      "astropy__astropy-12907",
+      "astropy__astropy-13033",
+      "astropy__astropy-13236",
+      "astropy__astropy-13398",
+      "astropy__astropy-13453",
+      "astropy__astropy-13579",
+      "astropy__astropy-13977",
+      "astropy__astropy-14096",
+      "astropy__astropy-14365",
+      "astropy__astropy-14508",
+      "astropy__astropy-14539",
+      "astropy__astropy-14598",
+      "astropy__astropy-14995",
+      "astropy__astropy-7166",
+      "astropy__astropy-7336",
+      "astropy__astropy-7606",
+      "astropy__astropy-7671",
+      "astropy__astropy-8707",
+      "astropy__astropy-8872",
+      "django__django-10097",
+      "django__django-10554",
+      "django__django-10880",
+      "django__django-10914",
+      "django__django-10973",
+      "django__django-10999",
+      "django__django-11066",
+      "django__django-11087",
+      "django__django-11095",
+      "django__django-11099",
+      "django__django-11119",
+      "django__django-11133",
+      "django__django-11138",
+      "django__django-11141",
+      "django__django-11149",
+      "django__django-11163",
+      "django__django-11179",
+      "django__django-11206",
+      "django__django-11211",
+      "django__django-11239",
+      "django__django-11265",
+      "django__django-11276",
+      "django__django-11292",
+      "django__django-11299",
+      "django__django-11333",
+      "django__django-11400",
+      "django__django-11433",
+      "django__django-11451",
+      "django__django-11477",
+      "django__django-11490",
+      "django__django-11532",
+      "django__django-11551",
+      "django__django-11555",
+      "django__django-11603",
+      "django__django-11728",
+      "django__django-11734",
+      "django__django-11749",
+      "django__django-11790",
+      "django__django-11815",
+      "django__django-11820",
+      "django__django-11848",
+      "django__django-11880",
+      "django__django-11885",
+      "django__django-11951",
+      "django__django-11964",
+      "django__django-11999",
+      "django__django-12039",
+      "django__django-12050",
+      "django__django-12143",
+      "django__django-12155",
+      "django__django-12193",
+      "django__django-12209",
+      "django__django-12262",
+      "django__django-12273",
+      "django__django-12276",
+      "django__django-12304",
+      "django__django-12308",
+      "django__django-12325",
+      "django__django-12406",
+      "django__django-12419",
+      "django__django-12708",
+      "django__django-12713",
+      "django__django-12741",
+      "django__django-12754",
+      "django__django-12774"
+    ],
+    "metrics": {
+      "doc": {
+        "n": 84,
+        "mean_introduced_findings": 1.7023809523809523,
+        "mean_total_findings": 41.5,
+        "ratio_of_means_introduced_over_total": 0.04102122776821572,
+        "mean_of_ratios_introduced_over_total": 0.07589766937607403,
+        "n_with_findings": 81,
+        "introduced_per_100_changed_lines": 3.3528722157092616,
+        "share_instances_with_introduced_findings": 0.4880952380952381,
+        "mean_changed_python_lines": 50.773809523809526
+      },
+      "no_doc": {
+        "n": 84,
+        "mean_introduced_findings": 1.0952380952380953,
+        "mean_total_findings": 43.595238095238095,
+        "ratio_of_means_introduced_over_total": 0.025122883670125613,
+        "mean_of_ratios_introduced_over_total": 0.042630813555296895,
+        "n_with_findings": 82,
+        "introduced_per_100_changed_lines": 2.2526934378060726,
+        "share_instances_with_introduced_findings": 0.44047619047619047,
+        "mean_changed_python_lines": 48.61904761904762
+      }
+    }
+  }
+}
