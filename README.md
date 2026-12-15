@@ -43,7 +43,24 @@ The environment variables must be set in the shell environment running the SWE-A
 - **$HF_TOKEN:** The Hugging Face token. (Faster downloads of the test instances)
 
 ## Running SWE-Bench to get test pass rate
-TODO Complete this section.
+
+Steps to run SWE-Bench to get the test pass data:
+1. Clone the SWE-Bench repo from [this GitHub repository](https://github.com/swe-bench/swe-bench).
+2. Create a python virtual environment (```python3 -m venv venv```)
+3. Activate the virtual environment (```source venv/bin/activate```)
+4. Install the requirements (```pip install -r requirements.txt```)
+5. Run SWE-bench:
+```bash
+swebench eval verified \
+  -p <TRAJECTORIES_FOLDER_PATH>/preds.json \
+  --run-id <RUN_ID> \
+  -j <NUM_WORKERS>
+```
+
+The `<TRAJECTORIES_FOLDER_PATH>` is the path to the trajectories folder to use, the command will use preds.json file to
+get the patches.  
+The `<RUN_ID>` is the run id to use, it can be any string, but it is recommended to use a unique and descriptive string for each run.  
+The `<NUM_WORKERS>` is the number of workers to use, it can be tweaked depending on the machine being used to run SWE-Bench.
 
 ## Trajectory Data Extraction
 ### Patch quality extraction:
