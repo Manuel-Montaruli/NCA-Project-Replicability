@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation for tool-augmented agents · NCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="err">Could not load ../evaluation/results.json<br>Serve the repository root, e.g. <b>python3 -m http.server</b>, and open /presentation/</div>
+
+<main id="stage">
+
+  <!-- 1 · title -->
+  <section class="slide s-title">
+    <div class="k rv" style="--i:0">Neural Code Analysis · USI · Final project</div>
+    <h1 class="rv" style="--i:1">Measuring the utility of documentation for tool&#8209;augmented agents</h1>
+    <div class="who rv" style="--i:3">
+      <span><span data-glyph="doc"></span>doc <em>agent + docs</em></span>
+      <span><span data-glyph="no_doc"></span>no_doc <em>agent alone</em></span>
+    </div>
+    <svg id="sunflower" viewBox="0 0 720 720" class="fade" style="--d:200ms"></svg>
+  </section>
+
+  <!-- 2 · setup -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>01</b> Setup</div>
+    <h2 class="rv" style="--i:1">Same agent. One difference.</h2>
+    <div class="rv" style="--i:2; margin-top:auto"><svg id="diagram"></svg></div>
+  </section>
+
+  <!-- 3 · numbers -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>01</b> Setup</div>
+    <h2 class="rv" style="--i:1">The runs</h2>
+    <div class="stats">
+      <div class="stat rv" style="--i:2"><div class="n" data-to="100" id="n-tasks">100</div><div class="l">SWE-bench Verified tasks<br>per condition</div></div>
+      <div class="stat rv" style="--i:3"><div class="n sm">qwen3.8-flash</div><div class="l">small, low-cost model<br>via OpenRouter</div></div>
+      <div class="stat rv" style="--i:4"><div class="n">$5</div><div class="l">budget<br>per task</div></div>
+      <div class="stat rv" style="--i:5"><div class="n">$45</div><div class="l">budget<br>per run</div></div>
+    </div>
+  </section>
+
+  <!-- 4 · two lenses -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>01</b> Setup</div>
+    <h2 class="rv" style="--i:1">Two lenses on every patch</h2>
+    <div class="lenses">
+      <div class="lens rv" style="--i:2">
+        <h3>Code quality <span>Ruff + Semgrep</span></h3>
+        <div class="diff" id="diff"></div>
+      </div>
+      <div class="lens rv" style="--i:3">
+        <h3>Function <span>SWE-bench harness</span></h3>
+        <div class="tests" id="tests"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · exclusion -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>01</b> Setup</div>
+    <h2 class="rv" style="--i:1">Out of LLM credits</h2>
+    <div class="row2" style="grid-template-columns: auto 1fr; align-items:end">
+      <div class="rv" style="--i:2"><svg id="excl"></svg></div>
+      <div class="rv" style="--i:3; padding-bottom:4px">
+        <div class="bignum"><span class="c-doc" id="excl-n">89</span> <span class="dim" style="font-size:.4em;letter-spacing:-.02em">vs</span> <span class="c-nodoc" id="excl-m">100</span></div>
+        <div class="cap" style="margin-top:34px"><b id="excl-k">11</b> doc trajectories removed<br>every comparison → <b>% of own trajectories</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · divider -->
+  <section class="slide s-div">
+    <div class="k rv" style="--i:0"><b>02</b> Function</div>
+    <h2 class="rv" style="--i:1">Does the patch work?</h2>
+    <div class="num rv" style="--i:2">02</div>
+  </section>
+
+  <!-- 7 · resolved -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>02</b> Function</div>
+    <div class="head">
+      <h2 class="rv" style="--i:1">Resolved</h2>
+      <div class="tag rv" style="--i:2">higher is better <span class="ar">↑</span></div>
+    </div>
+    <div class="row2" id="waffles"></div>
+  </section>
+
+  <!-- 8 · paired -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>02</b> Function</div>
+    <h2 class="rv" style="--i:1">Task by task</h2>
+    <div class="sub rv" style="--i:2" id="paired-sub"></div>
+    <div class="clusters" id="clusters"></div>
+  </section>
+
+  <!-- 9 · exit -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>02</b> Function</div>
+    <h2 class="rv" style="--i:1">How runs end</h2>
+    <div class="rv" style="--i:2; margin-top:auto"><svg id="exits"></svg></div>
+  </section>
+
+  <!-- 10 · divider -->
+  <section class="slide s-div">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <h2 class="rv" style="--i:1">Is the new code clean?</h2>
+    <div class="num rv" style="--i:2">03</div>
+  </section>
+
+  <!-- 11 · introduced metrics -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <div class="head">
+      <h2 class="rv" style="--i:1">Introduced findings</h2>
+      <div class="tag rv" style="--i:2">lower is better <span class="ar">↓</span></div>
+    </div>
+    <div class="rv" style="--i:3; margin-top:auto"><svg id="metrics"></svg></div>
+  </section>
+
+  <!-- 12 · distribution -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <h2 class="rv" style="--i:1">Most patches introduce nothing</h2>
+    <div class="rv" style="--i:2; margin-top:auto"><svg id="hist"></svg></div>
+  </section>
+
+  <!-- 13 · scatter -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <h2 class="rv" style="--i:1">Bigger patch, more findings</h2>
+    <div class="rv" style="--i:2; margin-top:auto; display:flex; gap:80px; align-items:flex-end">
+      <svg id="scatter"></svg>
+      <div id="rho" style="padding-bottom:70px"></div>
+    </div>
+  </section>
+
+  <!-- 14 · rules -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <div class="head">
+      <h2 class="rv" style="--i:1">Which rules</h2>
+      <div class="tag rv" style="--i:2">per 100 patches</div>
+    </div>
+    <div class="rv" style="--i:3; margin-top:auto"><svg id="rules"></svg></div>
+  </section>
+
+  <!-- 15 · quality × outcome -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>03</b> Code quality</div>
+    <h2 class="rv" style="--i:1">Failing patches are messier</h2>
+    <div class="rv" style="--i:2; margin-top:auto"><svg id="dumbbell"></svg></div>
+  </section>
+
+  <!-- 16 · takeaways -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>04</b> Takeaways</div>
+    <h2 class="rv" style="--i:1">What docs changed</h2>
+    <div class="take" id="take"></div>
+  </section>
+
+  <!-- 17 · future -->
+  <section class="slide">
+    <div class="k rv" style="--i:0"><b>04</b> Next</div>
+    <h2 class="rv" style="--i:1">Future work</h2>
+    <div class="future">
+      <div class="f rv" style="--i:2"><svg id="fw1" width="200" height="200"></svg><div class="t">Larger model</div></div>
+      <div class="f rv" style="--i:3"><svg id="fw2" width="200" height="200"></svg><div class="t">More budget</div></div>
+      <div class="f rv" style="--i:4"><svg id="fw3" width="200" height="200"></svg><div class="t">Many more tasks</div></div>
+    </div>
+  </section>
+
+  <!-- 18 · end -->
+  <section class="slide s-end">
+    <div class="k rv" style="--i:0">Replicability</div>
+    <h1 class="rv" style="--i:1">Thank you</h1>
+    <div class="repo rv" style="--i:2"><span>github.com/</span>Manuel-Montaruli/NCA-Project-Replicability</div>
+  </section>
+
+  <div class="foot">
+    <div class="legend"><span><span data-glyph="doc"></span>doc</span><span><span data-glyph="no_doc"></span>no_doc</span></div>
+    <div id="count"></div>
+  </div>
+</main>
+
+<script src="deck.js"></script>
+</body>
+</html>
