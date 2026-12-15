@@ -83,6 +83,8 @@ h1 {
 h1 em { font-style: italic; color: var(--series-1); }
 h1 em.b { color: var(--series-2); }
 .lede { font: 400 21px/1.42 var(--serif); color: var(--ink-2); margin: 26px 0 0; max-width: 34em; }
+.excl { font: 400 12px/1.6 var(--mono); color: var(--ink-2); margin: 18px 0 0; max-width: 60em; padding: 10px 12px; border-left: 2px solid var(--ink); background: var(--sheet); }
+.excl b { color: var(--ink); font-weight: 500; }
 .lede b { color: var(--ink); font-weight: 400; font-style: italic; }
 .specimens { align-self: end; display: grid; gap: 14px; }
 .specimen {
@@ -115,6 +117,8 @@ figure { margin: 0; }
 figcaption { font: italic 400 17px/1.35 var(--serif); color: var(--ink-2); margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--rule); }
 figcaption b { font-style: normal; color: var(--ink); font-weight: 400; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-right: 8px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.two.wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+@media (max-width: 1180px) { .two.wide-right { grid-template-columns: 1fr; } }  /* the Fig. 3 table needs the full width */
 .legend { display: flex; gap: 18px; flex-wrap: wrap; font: 400 12px/1 var(--mono); color: var(--ink-2); margin-bottom: 14px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 
@@ -194,7 +198,9 @@ svg text { font-family: var(--mono); }
 .verdict > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
 .verdict .who { display: flex; gap: 8px; align-items: center; font: 400 12px/1 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .1em; }
 .verdict .big { font: 400 84px/1 var(--serif); letter-spacing: -.03em; margin: 12px 0 4px; }
-.verdict .big small { font-size: .32em; color: var(--ink-2); letter-spacing: 0; margin-left: 4px; }
+.verdict .big small { font-size: .45em; color: var(--ink-2); letter-spacing: 0; margin-left: 2px; }
+.verdict .bigsub { font: italic 400 20px/1 var(--serif); color: var(--ink-2); margin: 0 0 10px; }
+.alpha { font-family: Georgia, "Times New Roman", serif; }
 .verdict .meta { font: 400 12px/1.6 var(--mono); color: var(--ink-2); }
 .verdict .meta b { color: var(--ink); font-weight: 500; }
 .waffle { display: grid; grid-template-columns: repeat(10, 15px); gap: 3px; margin-top: 16px; }
@@ -260,7 +266,7 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
   section.sec { grid-template-columns: 1fr; }
   .sec-no { border-top: 0; padding-top: 0; margin-bottom: 8px; }
   .sec-no b { display: inline; font-size: 28px; margin-left: 8px; }
-  .two, .rho-grid, .verdict { grid-template-columns: 1fr; }
+  .two, .two.wide-right, .rho-grid, .verdict { grid-template-columns: 1fr; }
   .verdict > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
   .rho + .rho, .rho.scale { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .ledger .db { display: none; }
@@ -279,6 +285,7 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
       <div class="kicker">SWE-bench · Semgrep + Ruff · doc vs no_doc</div>
       <h1>Patch quality, <em>with</em> &amp; <em class="b">without</em> documentation</h1>
       <p class="lede">The same agent attempts the same SWE-bench tasks twice: once with a <b>RAG tool</b> that feeds it library documentation, once without. Each patch is applied to its base commit and linted; we count the findings it <b>introduces</b> on the lines it touches.</p>
+      <p class="excl" id="excl-note" hidden></p>
     </div>
     <div class="specimens reveal" style="--i:1" id="specimens"></div>
   </header>
@@ -295,16 +302,16 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
       <div class="sec-no">§ <b>01</b></div>
       <div class="sec-body">
         <h2>Does the patch <i>work?</i></h2>
-        <p class="dek">Functional verdict from the SWE-bench harness (<code>results_*.json</code>). A patch is <b>resolved</b> when the issue's failing tests now pass and no previously passing test breaks. Rates are over the 100 submitted instances of each run; an empty patch counts as not resolved.</p>
+        <p class="dek">Functional verdict from the SWE-bench harness (<code>results_*.json</code>). A patch is <b>resolved</b> when the issue's failing tests now pass and no previously passing test breaks. Rates are a share of each condition's own trajectories, so the two runs stay comparable even though they have a different number of trajectories; an empty patch counts as not resolved. The paired table uses only the instances attempted in both runs.</p>
         <figure class="sheet">
           <div class="verdict" id="verdict"></div>
-          <figcaption><b>Fig. 1</b>Resolved rate per run (one cell per submitted instance), and the paired outcome on the same instances. <span class="dir higher">resolved: higher is better</span></figcaption>
+          <figcaption><b>Fig. 1</b>Resolved rate per run as a share of its trajectories (one cell per trajectory), and the paired outcome on the instances attempted in both runs. <span class="dir higher">resolved: higher is better</span></figcaption>
         </figure>
-        <div class="two" style="margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+        <div class="two wide-right" style="margin-top:24px">
           <figure class="sheet">
             <div class="legend" id="legend-tests"></div>
             <div id="tests-chart"></div>
-            <figcaption><b>Fig. 2</b>Harness outcome per instance: <code>resolved</code>, <code>unresolved</code> (tests fail), <code>empty_patch</code> (nothing to test).</figcaption>
+            <figcaption><b>Fig. 2</b>Harness outcome as a share of each run's trajectories: <code>resolved</code>, <code>unresolved</code> (tests fail), <code>empty_patch</code> (nothing to test).</figcaption>
           </figure>
           <figure class="sheet">
             <table class="data" id="quality-by-test"></table>
@@ -318,7 +325,7 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
       <div class="sec-no">§ <b>02</b></div>
       <div class="sec-body">
         <h2>The ledger</h2>
-        <p class="dek">Headline metrics. Functional rows are over the 100 submitted instances; lint rows over instances whose patch applied and was linted (status <code>ok</code>). Each bar shows the two conditions on a shared scale; the better value is underlined.</p>
+        <p class="dek">Headline metrics. Functional rows are shares of each run's trajectories; lint rows are averages or ratios over instances whose patch applied and was linted (status <code>ok</code>). Each bar shows the two conditions on a shared scale; the better value is underlined.</p>
         <div class="sheet"><table class="ledger" id="ledger"></table></div>
       </div>
     </section>
@@ -357,17 +364,17 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
       <div class="sec-no">§ <b>05</b></div>
       <div class="sec-body">
         <h2>How the runs ended</h2>
-        <p class="dek">Agent termination per trajectory (all 100 per condition), and what the scorer could do with the resulting patch.</p>
+        <p class="dek">Agent termination and scoring outcome as a share of each run's trajectories, so the runs compare fairly despite their different size.</p>
         <div class="two">
           <figure class="sheet">
             <div class="legend" id="legend-exit"></div>
             <div id="exit-chart"></div>
-            <figcaption><b>Fig. 5</b>Count per <code>exit_status</code>, from <code>traj_state_*.txt</code>.</figcaption>
+            <figcaption><b>Fig. 5</b>Share of trajectories per <code>exit_status</code>, from <code>traj_state_*.txt</code>.</figcaption>
           </figure>
           <figure class="sheet">
             <div class="legend" id="legend-patch"></div>
             <div id="patch-chart"></div>
-            <figcaption><b>Fig. 6</b>Scoring outcome: <code>ok</code> applied &amp; linted, <code>missing_patch</code> no patch produced, <code>error</code> scoring failed.</figcaption>
+            <figcaption><b>Fig. 6</b>Scoring outcome as a share of trajectories: <code>ok</code> applied &amp; linted, <code>missing_patch</code> no patch produced, <code>error</code> scoring failed.</figcaption>
           </figure>
         </div>
       </div>
@@ -386,11 +393,11 @@ details.ids p { margin: 6px 0 0; word-break: break-word; }
       <div class="sec-no">§ <b>07</b></div>
       <div class="sec-body">
         <h2>Which rules fire</h2>
-        <p class="dek">Findings on changed lines grouped by <code>tool:code</code>, top 12 across both conditions. <span class="dir lower">lower is better</span></p>
+        <p class="dek">Introduced findings per 100 scored patches, grouped by <code>tool:code</code> (top 12 across both conditions), so runs with a different number of patches compare fairly. <span class="dir lower">lower is better</span></p>
         <figure class="sheet">
           <div class="legend" id="legend-codes"></div>
           <div id="codes-chart"></div>
-          <figcaption><b>Fig. 7</b>Introduced findings by lint rule.</figcaption>
+          <figcaption><b>Fig. 7</b>Introduced findings per 100 scored patches, by lint rule.</figcaption>
         </figure>
       </div>
     </section>
@@ -506,10 +513,10 @@ function niceTicks(max, count = 5) {
 function renderSpecimens() {
   const [a, b] = DATA.conditions_order;
   const card = c => {
-    const d = DATA.conditions[c], ps = d.patch_status_counts, total = Object.values(d.exit_status_counts).reduce((x, y) => x + y, 0);
+    const d = DATA.conditions[c], nx = d.excluded?.instances.length ?? 0;
     return `<div class="specimen"><div class="tag">${glyph(c)}${COND_STYLE[c].label}</div>
-      <div class="run">${esc(d.run_name ?? "")}</div>
-      <div class="counts"><div><b>${total}</b>trajectories</div><div><b>${ps.ok ?? 0}</b>scored ok</div>${d.tests ? `<div><b>${d.tests.counts.resolved}</b>resolved</div>` : `<div><b>${d.exit_status_counts.submitted ?? 0}</b>clean submit</div>`}</div></div>`;
+      <div class="run">${esc(d.run_name ?? "")}${nx ? `<br>${nx} trajectories excluded (${esc(d.excluded.exit_statuses.join(", "))})` : ""}</div>
+      <div class="counts"><div><b>${d.n_trajectories}</b>trajectories</div><div><b>${pct(d.scored_ok_rate)}</b>scored ok</div>${d.tests ? `<div><b>${pct(d.tests.resolved_rate)}</b>resolved</div>` : ""}</div></div>`;
   };
   document.getElementById("specimens").innerHTML = card(a) + `<div class="vs">versus</div>` + card(b);
 }
@@ -517,10 +524,10 @@ function renderSpecimens() {
 // ---------- §02 ledger ----------
 function renderLedger() {
   const [a, b] = DATA.conditions_order;
-  const D = c => ({ ...DATA.conditions[c].derived, ...(DATA.conditions[c].tests ?? {}) });
+  const D = c => ({ ...DATA.conditions[c].derived, ...(DATA.conditions[c].tests ?? {}), scored_ok_rate: DATA.conditions[c].scored_ok_rate });
   const rows = [
     ...(DATA.conditions[a].tests ? [
-      { k: "Resolved rate (tests pass)", f: d => d.resolved_rate, f2: pct, dir: "higher" },
+      { k: "Resolved rate (% of trajectories)", f: d => d.resolved_rate, f2: pct, dir: "higher" },
       { k: "Resolved among completed", f: d => d.resolved_rate_of_completed, f2: pct, dir: "higher" },
     ] : []),
     { k: "Mean introduced findings", sub: "findings on changed lines, per instance", f: d => d.mean_introduced_findings, f2: v => fmt(v), dir: "lower" },
@@ -528,7 +535,7 @@ function renderLedger() {
     { k: "Introduced ÷ total (mean of ratios)", sub: "average per-instance share", f: d => d.mean_of_ratios_introduced_over_total, f2: pct, dir: "lower" },
     { k: "Introduced per 100 changed lines", sub: "density over all changed lines", f: d => d.introduced_per_100_changed_lines, f2: v => fmt(v), dir: "lower" },
     { k: "Instances with ≥ 1 introduced finding", sub: "share of scored instances", f: d => d.share_instances_with_introduced_findings, f2: pct, dir: "lower" },
-    { k: "Instances scored ok", sub: "patch applied and linted", f: d => d.n, f2: v => String(v), dir: "higher" },
+    { k: "Scored ok (% of trajectories)", sub: "patch applied and linted", f: d => d.scored_ok_rate, f2: pct, dir: "higher" },
   ];
   let h = `<thead><tr><th>Metric</th><th style="text-align:right">${glyph(a)} ${COND_STYLE[a].label}</th><th class="db"></th><th style="text-align:right">${glyph(b)} ${COND_STYLE[b].label}</th><th style="text-align:right">Δ · better</th></tr></thead><tbody>`;
   rows.forEach((r, idx) => {
@@ -649,7 +656,7 @@ function renderSpearman() {
     return `<div class="rho"><div class="who">${glyph(c)} ${COND_STYLE[c].label}</div>
       <div class="val"><i>ρ =</i>${s.rho.toFixed(3)}</div>
       <div class="meta">p = <b>${fp(s.p_value)}</b> · n = <b>${s.n}</b></div>
-      <div class="read">${strength(s.rho)}, ${s.rho >= 0 ? "positive" : "negative"}; ${sig ? "significant" : "not significant"} at α = 0.05</div></div>`;
+      <div class="read">${strength(s.rho)}, ${s.rho >= 0 ? "positive" : "negative"}; ${sig ? "significant" : "not significant"} at <span class="alpha">α</span> = 0.05</div></div>`;
   }).join("");
   h += `<div class="rho scale"><div class="who">on the −1 … +1 scale</div><div id="rho-scale"></div></div>`;
   document.getElementById("spearman").innerHTML = h;
@@ -694,8 +701,9 @@ function groupedBars(hostId, categories, valueOf, opts = {}) {
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
   for (const t of ticks) {
     el("line", { x1: sx(t), x2: sx(t), y1: 0, y2: H - 20, stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-dasharray": t === 0 ? "" : "1 4" }, svg);
-    el("text", { x: sx(t), y: H - 4, "text-anchor": "middle", class: "tick" }, svg).textContent = t;
+    el("text", { x: sx(t), y: H - 4, "text-anchor": "middle", class: "tick" }, svg).textContent = opts.tickFmt ? opts.tickFmt(t) : t;
   }
+  const show = v => opts.fmt ? opts.fmt(v) : v;
   categories.forEach((cat, gi) => {
     const gy = gi * (groupH + groupGap) + 6;
     const sub = opts.catSub ? opts.catSub(cat) : null;
@@ -711,32 +719,42 @@ function groupedBars(hostId, categories, valueOf, opts = {}) {
         d: `M${sx(0)},${y} H${sx(0) + w - r} Q${sx(0) + w},${y} ${sx(0) + w},${y + r} V${y + bh - r} Q${sx(0) + w},${y + bh} ${sx(0) + w - r},${y + bh} H${sx(0)} Z`,
         fill: COND_STYLE[c].color, class: "bar", style: `animation-delay:${gi * 70 + ci * 40}ms`,
       }, svg);
-      el("text", { x: sx(0) + w + 6, y: y + bh - 2.5, class: "vlabel" }, svg).textContent = v;
+      el("text", { x: sx(0) + w + 6, y: y + bh - 2.5, class: "vlabel" }, svg).textContent = show(v);
       const hit = el("rect", { x: labelW, y: y - 1, width: plotW + 30, height: bh + 2, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", e => showTip(e, `<div class="t">${esc(cat)}</div>${glyph(c)} ${COND_STYLE[c].label}: <b>${v}</b>${opts.tipExtra ? opts.tipExtra(c, cat, v) : ""}`));
+      hit.addEventListener("mousemove", e => showTip(e, `<div class="t">${esc(cat)}</div>${glyph(c)} ${COND_STYLE[c].label}: <b>${show(v)}</b>${opts.tipExtra ? opts.tipExtra(c, cat, v) : ""}`));
       hit.addEventListener("mouseleave", hideTip);
     });
   });
 }
 const arrowFor = d => (d === "higher" ? "↑ " : "↓ ") + DIR_TEXT[d];
+// Counts that depend on the number of trajectories are drawn as shares of each run's own total.
+const PCT = { fmt: v => `${v.toFixed(1)}%`, tickFmt: t => `${t}%` };
+const countOf = (counts, k, total) => `<br><span class="k">${counts[k] ?? 0} of ${total}</span>`;
 function renderExit() {
-  const total = c => Object.values(DATA.conditions[c].exit_status_counts).reduce((a, b) => a + b, 0);
-  groupedBars("exit-chart", DATA.exit_status_order, (c, s) => DATA.conditions[c].exit_status_counts[s] ?? 0, {
-    catSub: s => arrowFor(EXIT_DIR(s)),
-    tipExtra: (c, s, v) => `<br><span class="k">${(100 * v / total(c)).toFixed(0)}% of ${total(c)}</span><br>${arrowFor(EXIT_DIR(s))}`,
+  const C = c => DATA.conditions[c];
+  groupedBars("exit-chart", DATA.exit_status_order, (c, s) => 100 * (C(c).exit_status_shares[s] ?? 0), {
+    ...PCT, catSub: s => arrowFor(EXIT_DIR(s)),
+    tipExtra: (c, s) => `${countOf(C(c).exit_status_counts, s, C(c).n_trajectories)} trajectories<br>${arrowFor(EXIT_DIR(s))}`,
   });
 }
 function renderPatch() {
-  const cats = ["ok", "missing_patch", "error", "not_scored"].filter(s => DATA.conditions_order.some(c => DATA.conditions[c].patch_status_counts[s]));
-  groupedBars("patch-chart", cats, (c, s) => DATA.conditions[c].patch_status_counts[s] ?? 0,
-    { labelW: 170, catSub: s => arrowFor(PATCH_DIR(s)), tipExtra: (c, s) => `<br>${arrowFor(PATCH_DIR(s))}` });
+  const C = c => DATA.conditions[c];
+  const cats = ["ok", "missing_patch", "error", "not_scored"].filter(s => DATA.conditions_order.some(c => C(c).patch_status_counts[s]));
+  groupedBars("patch-chart", cats, (c, s) => 100 * (C(c).patch_status_shares[s] ?? 0), {
+    ...PCT, labelW: 170, catSub: s => arrowFor(PATCH_DIR(s)),
+    tipExtra: (c, s) => `${countOf(C(c).patch_status_counts, s, C(c).n_trajectories)} trajectories<br>${arrowFor(PATCH_DIR(s))}`,
+  });
 }
 function renderCodes() {
+  // top_introduced_codes rows are [code, count, count per 100 scored patches].
+  const L = Object.fromEntries(DATA.conditions_order.map(c => [c, Object.fromEntries(DATA.conditions[c].top_introduced_codes.map(([k, n, p]) => [k, { n, p }]))]));
   const tally = {};
-  for (const c of DATA.conditions_order) for (const [code, n] of DATA.conditions[c].top_introduced_codes) tally[code] = (tally[code] ?? 0) + n;
+  for (const c of DATA.conditions_order) for (const [k, { p }] of Object.entries(L[c])) tally[k] = (tally[k] ?? 0) + p;
   const cats = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0]);
-  const L = Object.fromEntries(DATA.conditions_order.map(c => [c, Object.fromEntries(DATA.conditions[c].top_introduced_codes)]));
-  groupedBars("codes-chart", cats, (c, code) => L[c][code] ?? 0, { width: 1000, labelW: 240 });
+  groupedBars("codes-chart", cats, (c, code) => L[c][code]?.p ?? 0, {
+    width: 1000, labelW: 240, fmt: v => v.toFixed(1),
+    tipExtra: (c, code) => `<br><span class="k">${L[c][code]?.n ?? 0} findings in ${DATA.conditions[c].derived.n} scored patches</span>`,
+  });
 }
 
 // ---------- §05 paired ----------
@@ -770,12 +788,14 @@ function renderInstances() {
   const [a, b] = DATA.conditions_order;
   const byName = {};
   for (const c of [a, b]) for (const i of DATA.conditions[c].instances) (byName[i.instance] ??= {})[c] = i;
+  const excluded = Object.fromEntries([a, b].map(c => [c, new Set(DATA.conditions[c].excluded?.instances ?? [])]));
+  for (const c of [a, b]) for (const n of excluded[c]) (byName[n] ??= {});
   const q = document.getElementById("filter").value.toLowerCase();
   const rows = Object.entries(byName).filter(([n]) => n.toLowerCase().includes(q));
   const cols = [
     ["instance", "Instance", n => n],
     ...[a, b].flatMap(c => [
-      [`${c}.exit_status`, `${c} exit`, (n, r) => r[c]?.exit_status ?? "—"],
+      [`${c}.exit_status`, `${c} exit`, (n, r) => r[c]?.exit_status ?? (excluded[c].has(n) ? "excluded" : "—")],
       [`${c}.tests`, `${c} tests`, (n, r) => r[c]?.test_status ?? "—"],
       [`${c}.status`, `${c} status`, (n, r) => r[c]?.status ?? "—"],
       [`${c}.lines`, `${c} lines`, (n, r) => r[c]?.changed_python_lines],
@@ -823,9 +843,9 @@ function renderVerdict() {
       .filter(i => t.submitted_ids.includes(i.instance))
       .sort((x, y) => rank(x.test_status) - rank(y.test_status) || x.instance.localeCompare(y.instance));
     return `<div><div class="who">${glyph(c)} ${COND_STYLE[c].label}</div>
-      <div class="big">${(100 * t.resolved_rate).toFixed(0)}<small>% resolved</small></div>
-      <div class="meta"><b>${cnt.resolved}</b> / ${cnt.submitted} submitted · <b>${pct(t.resolved_rate_of_completed)}</b> of ${cnt.completed} completed<br>
-        ${cnt.unresolved} unresolved · ${cnt.empty_patch} empty patch${cnt.error ? ` · ${cnt.error} error` : ""}</div>
+      <div class="big">${(100 * t.resolved_rate).toFixed(1)}<small>%</small></div><div class="bigsub">resolved</div>
+      <div class="meta"><b>${cnt.resolved}</b> of ${cnt.submitted} trajectories · <b>${pct(t.resolved_rate_of_completed)}</b> of ${cnt.completed} completed<br>
+        ${pct(t.status_shares.unresolved ?? 0)} unresolved · ${pct(t.status_shares.empty_patch ?? 0)} empty patch${cnt.error ? ` · ${pct(t.status_shares.error ?? 0)} error` : ""}</div>
       <div class="waffle ${COND_STYLE[c].shape === "dot" ? "dot" : ""}" style="--c:${COND_STYLE[c].color}">
         ${cells.map((i, k) => `<i class="${["resolved", "unresolved", "empty_patch"].includes(i.test_status) ? i.test_status : "other"}"
           data-n="${esc(i.instance)}" data-s="${esc(i.test_status)}" style="animation-delay:${200 + k * 6}ms"></i>`).join("")}
@@ -835,13 +855,13 @@ function renderVerdict() {
   let pairedHtml = "";
   if (P) {
     const onlyA = P[`only_${a}`], onlyB = P[`only_${b}`], p = P.mcnemar_exact_p;
-    const fp = p == null ? "—" : p < 1e-4 ? p.toExponential(1) : p.toFixed(4);
-    pairedHtml = `<div><div class="who">paired · ${P.n} shared instances</div>
+    const fp = p == null ? "—" : p < 1e-4 ? p.toExponential(1) : p.toFixed(p < 0.01 ? 4 : 2);
+    pairedHtml = `<div><div class="who">paired · ${P.n} instances in both runs</div>
       <table class="ct"><thead><tr><th></th><th>${glyph(b)} ${COND_STYLE[b].label}<br>resolved</th><th>${glyph(b)} ${COND_STYLE[b].label}<br>not resolved</th></tr></thead><tbody>
         <tr><th class="rh">${glyph(a)} ${COND_STYLE[a].label}<br>resolved</th><td>${P.both_resolved}<small>both</small></td><td class="disc">${onlyA.length}<small>only ${COND_STYLE[a].label}</small></td></tr>
         <tr><th class="rh">${glyph(a)} ${COND_STYLE[a].label}<br>not resolved</th><td class="disc">${onlyB.length}<small>only ${COND_STYLE[b].label}</small></td><td>${P.neither_resolved}<small>neither</small></td></tr>
       </tbody></table>
-      <div class="mcn">Exact McNemar on the ${onlyA.length + onlyB.length} discordant pairs: <span class="mono">p = ${fp}</span>, ${p != null && p < 0.05 ? "significant" : "not significant"} at α = 0.05.</div>
+      <div class="mcn">Exact McNemar on the ${onlyA.length + onlyB.length} discordant pairs: <span class="mono">p = ${fp}</span>, ${p != null && p < 0.05 ? "significant" : "not significant"} at <span class="alpha">α</span> = 0.05.</div>
       <details class="ids"><summary>Instances resolved by only one run</summary>
         <p><b>only ${COND_STYLE[a].label}:</b> ${onlyA.map(esc).join(", ") || "—"}</p>
         <p><b>only ${COND_STYLE[b].label}:</b> ${onlyB.map(esc).join(", ") || "—"}</p></details></div>`;
@@ -856,19 +876,21 @@ function renderVerdict() {
 }
 function renderTests() {
   if (!DATA.conditions[DATA.conditions_order[0]].tests) return;
-  groupedBars("tests-chart", DATA.test_status_order, (c, s) => DATA.conditions[c].tests.status_counts[s] ?? 0, {
-    labelW: 160, catSub: s => arrowFor(TEST_DIR(s)), tipExtra: (c, s) => `<br>${arrowFor(TEST_DIR(s))}`,
+  const T = c => DATA.conditions[c].tests;
+  groupedBars("tests-chart", DATA.test_status_order, (c, s) => 100 * (T(c).status_shares[s] ?? 0), {
+    ...PCT, labelW: 160, catSub: s => arrowFor(TEST_DIR(s)),
+    tipExtra: (c, s) => `${countOf(T(c).status_counts, s, T(c).counts.submitted)} trajectories<br>${arrowFor(TEST_DIR(s))}`,
   });
 }
 function renderQualityByTest() {
   const host = document.getElementById("quality-by-test");
   if (!DATA.conditions[DATA.conditions_order[0]].quality_by_test_status) return;
-  let h = `<thead><tr><th>Outcome</th><th style="text-align:left">Run</th><th>n</th><th>Mean lines</th><th>Mean introd.</th><th>Introd. / 100 lines</th></tr></thead><tbody>`;
+  let h = `<thead><tr><th>Outcome</th><th style="text-align:left">Run</th><th>n (% scored)</th><th>Mean lines</th><th>Mean introd.</th><th>Introd. / 100 lines</th></tr></thead><tbody>`;
   for (const outcome of ["resolved", "unresolved"]) {
     DATA.conditions_order.forEach((c, i) => {
       const q = DATA.conditions[c].quality_by_test_status[outcome];
       h += `<tr class="${i ? "grp" : ""}">${i ? "" : `<td class="label" rowspan="2">${outcome}</td>`}
-        <td class="c">${glyph(c)} ${COND_STYLE[c].label}</td><td>${q.n}</td><td>${fmt(q.mean_changed_python_lines, 1)}</td>
+        <td class="c">${glyph(c)} ${COND_STYLE[c].label}</td><td>${q.n} (${pct(q.share_of_scored)})</td><td>${fmt(q.mean_changed_python_lines, 1)}</td>
         <td>${fmt(q.mean_introduced_findings)}</td><td>${fmt(q.introduced_per_100_changed_lines)}</td></tr>`;
     });
   }
@@ -885,6 +907,11 @@ function render(data) {
   document.getElementById("stamp").textContent = "Data of " + when.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }) + " · " + when.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   document.getElementById("sources").textContent = "Sources: " + data.conditions_order.map(c => [data.sources[c].patch_quality, data.sources[c].traj_state, data.sources[c].tests].filter(Boolean).join(" + ")).join(" · ");
   ["legend-scatter", "legend-exit", "legend-patch", "legend-codes", "legend-tests"].forEach(id => legend(id, data.conditions_order));
+  const ex = data.conditions_order.map(c => [c, data.conditions[c].excluded]).filter(([, e]) => e?.instances.length);
+  const note = document.getElementById("excl-note");
+  note.hidden = !ex.length;
+  note.innerHTML = ex.map(([c, e]) => `<b>${e.instances.length} ${COND_STYLE[c].label} trajectories excluded</b> (exit status ${esc(e.exit_statuses.join(", "))}: the LLM credits ran out), leaving ${data.conditions[c].n_trajectories}.`).join(" ")
+    + " Every comparison that depends on the number of trajectories is shown as a percentage of each run's own total.";
   document.getElementById("notes").innerHTML = Object.entries(data.notes).map(([k, v]) => `<p><b>${esc(k.replace(/_/g, " "))}</b>${esc(v)}</p>`).join("");
   renderSpecimens(); renderVerdict(); renderTests(); renderQualityByTest(); renderLedger(); renderRaw(); renderScatter(); renderSpearman();
   renderExit(); renderPatch(); renderPaired(); renderCodes(); renderInstances();
