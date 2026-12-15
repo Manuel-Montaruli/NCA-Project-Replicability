@@ -6,6 +6,11 @@ Inputs (per condition, in --data-dir):
     traj_state_<cond>.txt       lines like `instance:     "exit_status": "submitted",`
     results_<cond>.json         SWE-bench harness report (resolved/unresolved ids); optional
 
+Trajectories whose exit status is in --exclude-exit-status (default: exit_error) are removed from
+every input before any statistic is computed. The two conditions can therefore have a different
+number of trajectories, so every count that depends on that number is also reported as a share
+of the condition's own trajectories (or of its scored patches).
+
 Output: a single JSON file (default evaluation/results.json) read by evaluation/index.html.
 The per-finding details are dropped; only counts and rule-code tallies are kept so the
 output stays small.
@@ -25,6 +30,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONDITIONS = ("doc", "no_doc")
 EXIT_RE = re.compile(r'^\s*([^:\s]+):\s*"exit_status":\s*"([^"]*)"')
+# exit_error trajectories were interrupted because the LLM credits ran out, not by the agent.
+DEFAULT_EXCLUDED_EXIT_STATUSES = ("exit_error",)
 
 
 def load_exit_status(path: Path) -> dict[str, str]:
@@ -55,6 +62,11 @@ def describe(values: list[float]) -> dict:
 
 def safe_div(a: float, b: float) -> float | None:
     return a / b if b else None
+
+
+def shares(counts: dict[str, int], total: int) -> dict[str, float | None]:
+    """Each count as a fraction of total (the condition's own trajectories or scored patches)."""
+    return {k: safe_div(v, total) for k, v in counts.items()}
 
 
 def _rank(values: list[float]) -> list[float]:
@@ -133,23 +145,27 @@ def spearman(xs: list[float], ys: list[float]) -> dict:
 TEST_STATUS_ORDER = ("resolved", "unresolved", "empty_patch", "error", "infra_failure", "ambiguous_failure")
 
 
-def load_test_results(path: Path) -> dict | None:
-    """Read a SWE-bench harness report. Returns counts plus an instance -> test_status map."""
+def load_test_results(path: Path, exclude: set[str]) -> dict | None:
+    """Read a SWE-bench harness report, dropping excluded instances.
+    Returns counts (recomputed from the id lists), shares and an instance -> test_status map."""
     if not path.is_file():
         return None
     report = json.loads(path.read_text())
+    ids = {k: [n for n in report.get(f"{k}_ids", []) if n not in exclude]
+           for k in ("submitted", "completed", *TEST_STATUS_ORDER)}
     status: dict[str, str] = {}
     for key in reversed(TEST_STATUS_ORDER):  # reversed so the most specific status wins
-        for name in report.get(f"{key}_ids", []):
+        for name in ids[key]:
             status[name] = key
-    submitted = report.get("submitted_ids", [])
+    submitted = ids["submitted"]
     for name in submitted:
         status.setdefault(name, "not_evaluated")
-    counts = {k: report.get(f"{k}_instances", len(report.get(f"{k}_ids", [])))
-              for k in ("submitted", "completed", *TEST_STATUS_ORDER)}
+    counts = {k: len(v) for k, v in ids.items()}
+    status_counts = dict(Counter(status[n] for n in submitted))
     return {
         "counts": counts,
-        "status_counts": dict(Counter(status[n] for n in submitted)),
+        "status_counts": status_counts,
+        "status_shares": shares(status_counts, len(submitted)),
         # Rates over the submitted instances (the run), and over those the harness completed.
         "resolved_rate": safe_div(counts["resolved"], counts["submitted"]),
         "resolved_rate_of_completed": safe_div(counts["resolved"], counts["completed"]),
@@ -191,16 +207,21 @@ def derived(rows: list[dict]) -> dict:
     }
 
 
-def summarise_condition(cond: str, data_dir: Path) -> dict:
+def summarise_condition(cond: str, data_dir: Path, excluded_statuses: tuple[str, ...]) -> dict:
     payload = json.loads((data_dir / f"patch_quality_{cond}.json").read_text())
-    exits = load_exit_status(data_dir / f"traj_state_{cond}.txt")
-    tests = load_test_results(data_dir / f"results_{cond}.json")
+    all_exits = load_exit_status(data_dir / f"traj_state_{cond}.txt")
+    excluded = sorted(n for n, s in all_exits.items() if s in excluded_statuses)
+    excluded_set = set(excluded)
+    exits = {n: s for n, s in all_exits.items() if n not in excluded_set}
+    tests = load_test_results(data_dir / f"results_{cond}.json", excluded_set)
     test_status = tests["status_by_instance"] if tests else {}
 
     instances = []
     intro_codes: Counter[str] = Counter()
     total_codes: Counter[str] = Counter()
     for row in payload["results"]:
+        if row["instance"] in excluded_set:
+            continue
         findings = row.get("findings", [])
         for f in findings:
             code = f"{f.get('tool', '?')}:{f.get('code', '') or '?'}"
@@ -233,16 +254,24 @@ def summarise_condition(cond: str, data_dir: Path) -> dict:
     quality_by_test = {}
     for outcome in ("resolved", "unresolved"):
         rows = [i for i in ok if i["test_status"] == outcome]
-        quality_by_test[outcome] = {**derived(rows), "mean_changed_python_lines":
+        quality_by_test[outcome] = {**derived(rows), "share_of_scored": safe_div(len(rows), len(ok)),
+                                    "mean_changed_python_lines":
                                     statistics.fmean(r["changed_python_lines"] for r in rows) if rows else None}
+    n_trajectories = len(exits)
+    patch_status_counts = dict(Counter(i["status"] for i in instances))
+    exit_status_counts = dict(Counter(exits.values()))
     first_patch = next((r.get("patch") for r in payload["results"] if r.get("patch")), None)
     return {
         "label": cond,
         # e.g. ../SWE-agent/trajectories/<run_name>/<instance>/<instance>.patch
         "run_name": Path(first_patch).parts[-3] if first_patch and len(Path(first_patch).parts) >= 3 else None,
-        "patch_summary": payload.get("summary", {}),
-        "patch_status_counts": dict(Counter(i["status"] for i in instances)),
-        "exit_status_counts": dict(Counter(exits.values())),
+        "n_trajectories": n_trajectories,
+        "excluded": {"exit_statuses": list(excluded_statuses), "instances": excluded},
+        "patch_status_counts": patch_status_counts,
+        "patch_status_shares": shares(patch_status_counts, n_trajectories),
+        "scored_ok_rate": safe_div(len(ok), n_trajectories),
+        "exit_status_counts": exit_status_counts,
+        "exit_status_shares": shares(exit_status_counts, n_trajectories),
         "tests": {k: v for k, v in tests.items() if k != "status_by_instance"} if tests else None,
         "quality_by_test_status": quality_by_test if tests else None,
         "raw": {
@@ -253,7 +282,11 @@ def summarise_condition(cond: str, data_dir: Path) -> dict:
         "derived": derived(ok),
         "spearman_changed_lines_vs_introduced": spearman(
             [i["changed_python_lines"] for i in ok], [i["changed_line_finding_count"] for i in ok]),
-        "top_introduced_codes": intro_codes.most_common(15),
+        # [code, count, count per 100 scored patches]: the per-100 value is comparable across conditions.
+        "top_introduced_codes": [[k, v, 100 * v / len(ok) if ok else None] for k, v in intro_codes.most_common(15)],
+        # Every introduced rule with its count, so a rule missing from one top-15 list is a known 0, not a gap.
+        "introduced_codes_all": dict(intro_codes.most_common()),
+        "introduced_by_tool": dict(Counter(code.split(":", 1)[0] for code in intro_codes.elements())),
         "top_total_codes": total_codes.most_common(15),
         "instances": sorted(instances, key=lambda i: i["instance"]),
     }
@@ -263,9 +296,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=HERE.parent / "data")
     parser.add_argument("--output", type=Path, default=HERE / "results.json")
+    parser.add_argument("--exclude-exit-status", action="append", dest="excluded",
+                        help="exit status whose trajectories are removed (repeatable; default: exit_error)")
     args = parser.parse_args()
+    excluded_statuses = tuple(args.excluded or DEFAULT_EXCLUDED_EXIT_STATUSES)
 
-    conditions = {c: summarise_condition(c, args.data_dir) for c in CONDITIONS}
+    conditions = {c: summarise_condition(c, args.data_dir, excluded_statuses) for c in CONDITIONS}
 
     # Paired subset: instances scored ok in both conditions, for a like-for-like comparison.
     ok_by_cond = {c: {i["instance"]: i for i in d["instances"] if i["status"] == "ok"} for c, d in conditions.items()}
@@ -312,6 +348,11 @@ def main() -> int:
             "paired_tests": "Instances submitted in both runs: resolved by both, by only one, by neither; "
                             "two-sided exact McNemar test on the discordant pairs",
             "quality_by_test_status": "Lint metrics recomputed separately for resolved and unresolved patches (ok instances only)",
+            "exclusions": f"Trajectories with exit status {', '.join(excluded_statuses)} are removed from every input "
+                          "(they were interrupted because the LLM credits ran out)",
+            "normalisation": "The conditions can have a different number of trajectories, so every count that depends on it "
+                             "is compared as a share of the condition's own trajectories (exit status, scoring outcome, "
+                             "harness outcome) or per 100 scored patches (introduced findings per rule)",
         },
         "conditions_order": list(CONDITIONS),
         "exit_status_order": all_exit,
@@ -325,6 +366,9 @@ def main() -> int:
     args.output.write_text(json.dumps(out, indent=2) + "\n")
 
     for c in CONDITIONS:
+        print(f"[{c}] trajectories={conditions[c]['n_trajectories']} excluded={len(conditions[c]['excluded']['instances'])} "
+              f"scored ok={conditions[c]['scored_ok_rate']:.1%}")
+    for c in CONDITIONS:
         d = conditions[c]["derived"]
         print(f"[{c}] ok={d['n']}  mean introduced={d['mean_introduced_findings']:.3f}  "
               f"ratio of means={d['ratio_of_means_introduced_over_total']:.4f}  "
@@ -335,7 +379,7 @@ def main() -> int:
         t = conditions[c]["tests"]
         if t:
             print(f"[{c}] tests: resolved {t['counts']['resolved']}/{t['counts']['submitted']} "
-                  f"({t['resolved_rate']:.0%}), status={t['status_counts']}")
+                  f"({t['resolved_rate']:.1%}), of completed {t['resolved_rate_of_completed']:.1%}, status={t['status_counts']}")
     if paired_tests:
         print(f"paired tests: both={paired_tests['both_resolved']} only_doc={len(paired_tests['only_doc'])} "
               f"only_no_doc={len(paired_tests['only_no_doc'])} neither={paired_tests['neither_resolved']} "

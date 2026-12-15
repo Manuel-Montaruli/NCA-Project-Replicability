@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:44:28+00:00",
+  "generated_at": "2026-12-15T21:42:14+00:00",
   "sources": {
     "doc": {
       "patch_quality": "patch_quality_doc.json",
@@ -23,7 +23,9 @@
     "resolved_rate": "resolved / submitted instances of the run (empty patches count as not resolved)",
     "resolved_rate_of_completed": "resolved / instances the harness completed (non-empty patch evaluated)",
     "paired_tests": "Instances submitted in both runs: resolved by both, by only one, by neither; two-sided exact McNemar test on the discordant pairs",
-    "quality_by_test_status": "Lint metrics recomputed separately for resolved and unresolved patches (ok instances only)"
+    "quality_by_test_status": "Lint metrics recomputed separately for resolved and unresolved patches (ok instances only)",
+    "exclusions": "Trajectories with exit status exit_error are removed from every input (they were interrupted because the LLM credits ran out)",
+    "normalisation": "The conditions can have a different number of trajectories, so every count that depends on it is compared as a share of the condition's own trajectories (exit status, scoring outcome, harness outcome) or per 100 scored patches (introduced findings per rule)"
   },
   "conditions_order": [
     "doc",
@@ -34,39 +36,63 @@
     "submitted (exit_command_timeout)",
     "submitted (exit_cost)",
     "submitted (exit_error)",
-    "exit_cost",
-    "exit_error"
+    "exit_cost"
   ],
   "conditions": {
     "doc": {
       "label": "doc",
       "run_name": "qwen-3-8-flash-openrouter-doc-test-100",
-      "patch_summary": {
-        "total_instances": 100,
-        "successful": 86,
-        "errors": 2,
-        "missing_patch": 12
+      "n_trajectories": 89,
+      "excluded": {
+        "exit_statuses": [
+          "exit_error"
+        ],
+        "instances": [
+          "django__django-12663",
+          "django__django-12858",
+          "django__django-12965",
+          "django__django-13012",
+          "django__django-13023",
+          "django__django-13028",
+          "django__django-13033",
+          "django__django-13089",
+          "django__django-13109",
+          "django__django-13112",
+          "django__django-13121"
+        ]
       },
       "patch_status_counts": {
         "ok": 86,
-        "missing_patch": 12,
+        "missing_patch": 1,
         "error": 2
       },
+      "patch_status_shares": {
+        "ok": 0.9662921348314607,
+        "missing_patch": 0.011235955056179775,
+        "error": 0.02247191011235955
+      },
+      "scored_ok_rate": 0.9662921348314607,
       "exit_status_counts": {
         "submitted": 55,
         "submitted (exit_cost)": 23,
         "exit_cost": 1,
         "submitted (exit_command_timeout)": 2,
-        "submitted (exit_error)": 8,
-        "exit_error": 11
+        "submitted (exit_error)": 8
+      },
+      "exit_status_shares": {
+        "submitted": 0.6179775280898876,
+        "submitted (exit_cost)": 0.25842696629213485,
+        "exit_cost": 0.011235955056179775,
+        "submitted (exit_command_timeout)": 0.02247191011235955,
+        "submitted (exit_error)": 0.0898876404494382
       },
       "tests": {
         "counts": {
-          "submitted": 100,
+          "submitted": 89,
           "completed": 88,
           "resolved": 76,
           "unresolved": 12,
-          "empty_patch": 12,
+          "empty_patch": 1,
           "error": 0,
           "infra_failure": 0,
           "ambiguous_failure": 0
@@ -74,9 +100,14 @@
         "status_counts": {
           "resolved": 76,
           "unresolved": 12,
-          "empty_patch": 12
+          "empty_patch": 1
         },
-        "resolved_rate": 0.76,
+        "status_shares": {
+          "resolved": 0.8539325842696629,
+          "unresolved": 0.1348314606741573,
+          "empty_patch": 0.011235955056179775
+        },
+        "resolved_rate": 0.8539325842696629,
         "resolved_rate_of_completed": 0.8636363636363636,
         "benchmark_total_instances": 500,
         "submitted_ids": [
@@ -164,22 +195,11 @@
           "django__django-12325",
           "django__django-12406",
           "django__django-12419",
-          "django__django-12663",
           "django__django-12708",
           "django__django-12713",
           "django__django-12741",
           "django__django-12754",
-          "django__django-12774",
-          "django__django-12858",
-          "django__django-12965",
-          "django__django-13012",
-          "django__django-13023",
-          "django__django-13028",
-          "django__django-13033",
-          "django__django-13089",
-          "django__django-13109",
-          "django__django-13112",
-          "django__django-13121"
+          "django__django-12774"
         ]
       },
       "quality_by_test_status": {
@@ -192,6 +212,7 @@
           "n_with_findings": 72,
           "introduced_per_100_changed_lines": 2.4203069657615113,
           "share_instances_with_introduced_findings": 0.47297297297297297,
+          "share_of_scored": 0.8604651162790697,
           "mean_changed_python_lines": 45.78378378378378
         },
         "unresolved": {
@@ -203,6 +224,7 @@
           "n_with_findings": 11,
           "introduced_per_100_changed_lines": 6.893106893106893,
           "share_instances_with_introduced_findings": 0.5833333333333334,
+          "share_of_scored": 0.13953488372093023,
           "mean_changed_python_lines": 83.41666666666667
         }
       },
@@ -254,65 +276,119 @@
       "top_introduced_codes": [
         [
           "ruff:UP031",
-          39
+          39,
+          45.348837209302324
         ],
         [
           "ruff:CPY001",
-          29
+          29,
+          33.72093023255814
         ],
         [
           "ruff:RUF012",
-          13
+          13,
+          15.116279069767442
         ],
         [
           "ruff:E402",
-          11
+          11,
+          12.790697674418604
         ],
         [
           "ruff:E401",
-          8
+          8,
+          9.30232558139535
         ],
         [
           "ruff:UP032",
-          6
+          6,
+          6.976744186046512
         ],
         [
           "ruff:B018",
-          5
+          5,
+          5.813953488372093
         ],
         [
           "ruff:F401",
-          4
+          4,
+          4.651162790697675
         ],
         [
           "ruff:I001",
-          4
+          4,
+          4.651162790697675
         ],
         [
           "ruff:RUF059",
-          4
+          4,
+          4.651162790697675
         ],
         [
           "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse",
-          2
+          2,
+          2.3255813953488373
         ],
         [
           "ruff:UP017",
-          2
+          2,
+          2.3255813953488373
         ],
         [
           "ruff:PIE808",
-          2
+          2,
+          2.3255813953488373
         ],
         [
           "ruff:SIM117",
-          2
+          2,
+          2.3255813953488373
         ],
         [
           "ruff:RUF100",
-          2
+          2,
+          2.3255813953488373
         ]
       ],
+      "introduced_codes_all": {
+        "ruff:UP031": 39,
+        "ruff:CPY001": 29,
+        "ruff:RUF012": 13,
+        "ruff:E402": 11,
+        "ruff:E401": 8,
+        "ruff:UP032": 6,
+        "ruff:B018": 5,
+        "ruff:F401": 4,
+        "ruff:I001": 4,
+        "ruff:RUF059": 4,
+        "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse": 2,
+        "ruff:UP017": 2,
+        "ruff:PIE808": 2,
+        "ruff:SIM117": 2,
+        "ruff:RUF100": 2,
+        "ruff:B006": 1,
+        "ruff:SIM401": 1,
+        "ruff:PLC0206": 1,
+        "ruff:PERF401": 1,
+        "ruff:S108": 1,
+        "ruff:SIM201": 1,
+        "ruff:UP012": 1,
+        "semgrep:python.django.security.audit.raw-query.avoid-raw-sql": 1,
+        "ruff:BLE001": 1,
+        "ruff:F821": 1,
+        "semgrep:python.django.security.audit.custom-expression-as-sql.custom-expression-as-sql": 1,
+        "ruff:FURB157": 1,
+        "semgrep:python.django.security.audit.avoid-mark-safe.avoid-mark-safe": 1,
+        "ruff:ISC004": 1,
+        "ruff:UP033": 1,
+        "ruff:B010": 1,
+        "ruff:DTZ004": 1,
+        "ruff:DTZ002": 1
+      },
+      "introduced_by_tool": {
+        "ruff": 146,
+        "semgrep": 5
+      },
       "top_total_codes": [
         [
           "ruff:UP031",
@@ -1217,16 +1293,6 @@
           "error": null
         },
         {
-          "instance": "django__django-12663",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
           "instance": "django__django-12708",
           "status": "ok",
           "exit_status": "submitted (exit_error)",
@@ -1275,128 +1341,41 @@
           "changed_line_finding_count": 0,
           "total_finding_count": 25,
           "error": null
-        },
-        {
-          "instance": "django__django-12858",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-12965",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13012",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13023",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13028",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13033",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13089",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13109",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13112",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
-        },
-        {
-          "instance": "django__django-13121",
-          "status": "missing_patch",
-          "exit_status": "exit_error",
-          "test_status": "empty_patch",
-          "changed_python_lines": null,
-          "changed_line_finding_count": null,
-          "total_finding_count": null,
-          "error": "No output patch file found for this trajectory."
         }
       ]
     },
     "no_doc": {
       "label": "no_doc",
       "run_name": "qwen-3-8-flash-openrouter-no-doc-test-100",
-      "patch_summary": {
-        "total_instances": 100,
-        "successful": 95,
-        "errors": 2,
-        "missing_patch": 3
+      "n_trajectories": 100,
+      "excluded": {
+        "exit_statuses": [
+          "exit_error"
+        ],
+        "instances": []
       },
       "patch_status_counts": {
         "ok": 95,
         "error": 2,
         "missing_patch": 3
       },
+      "patch_status_shares": {
+        "ok": 0.95,
+        "error": 0.02,
+        "missing_patch": 0.03
+      },
+      "scored_ok_rate": 0.95,
       "exit_status_counts": {
         "submitted": 66,
         "submitted (exit_cost)": 29,
         "exit_cost": 3,
         "submitted (exit_command_timeout)": 2
+      },
+      "exit_status_shares": {
+        "submitted": 0.66,
+        "submitted (exit_cost)": 0.29,
+        "exit_cost": 0.03,
+        "submitted (exit_command_timeout)": 0.02
       },
       "tests": {
         "counts": {
@@ -1413,6 +1392,11 @@
           "resolved": 88,
           "unresolved": 9,
           "empty_patch": 3
+        },
+        "status_shares": {
+          "resolved": 0.88,
+          "unresolved": 0.09,
+          "empty_patch": 0.03
         },
         "resolved_rate": 0.88,
         "resolved_rate_of_completed": 0.9072164948453608,
@@ -1530,6 +1514,7 @@
           "n_with_findings": 83,
           "introduced_per_100_changed_lines": 1.8474088291746642,
           "share_instances_with_introduced_findings": 0.4069767441860465,
+          "share_of_scored": 0.9052631578947369,
           "mean_changed_python_lines": 48.46511627906977
         },
         "unresolved": {
@@ -1541,6 +1526,7 @@
           "n_with_findings": 9,
           "introduced_per_100_changed_lines": 6.418918918918919,
           "share_instances_with_introduced_findings": 0.4444444444444444,
+          "share_of_scored": 0.09473684210526316,
           "mean_changed_python_lines": 32.888888888888886
         }
       },
@@ -1592,65 +1578,108 @@
       "top_introduced_codes": [
         [
           "ruff:UP031",
-          39
+          39,
+          41.05263157894737
         ],
         [
           "ruff:RUF012",
-          11
+          11,
+          11.578947368421053
         ],
         [
           "ruff:F401",
-          7
+          7,
+          7.368421052631579
         ],
         [
           "ruff:I001",
-          6
+          6,
+          6.315789473684211
         ],
         [
           "ruff:B018",
-          5
+          5,
+          5.2631578947368425
         ],
         [
           "ruff:BLE001",
-          5
+          5,
+          5.2631578947368425
         ],
         [
           "ruff:UP032",
-          4
+          4,
+          4.2105263157894735
         ],
         [
           "ruff:RUF059",
-          4
+          4,
+          4.2105263157894735
         ],
         [
           "ruff:SIM201",
-          2
+          2,
+          2.1052631578947367
         ],
         [
           "ruff:TRY201",
-          1
+          1,
+          1.0526315789473684
         ],
         [
           "ruff:SIM401",
-          1
+          1,
+          1.0526315789473684
         ],
         [
           "ruff:PLC0206",
-          1
+          1,
+          1.0526315789473684
         ],
         [
           "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse",
-          1
+          1,
+          1.0526315789473684
         ],
         [
           "ruff:FURB157",
-          1
+          1,
+          1.0526315789473684
         ],
         [
           "semgrep:python.django.security.audit.avoid-mark-safe.avoid-mark-safe",
-          1
+          1,
+          1.0526315789473684
         ]
       ],
+      "introduced_codes_all": {
+        "ruff:UP031": 39,
+        "ruff:RUF012": 11,
+        "ruff:F401": 7,
+        "ruff:I001": 6,
+        "ruff:B018": 5,
+        "ruff:BLE001": 5,
+        "ruff:UP032": 4,
+        "ruff:RUF059": 4,
+        "ruff:SIM201": 2,
+        "ruff:TRY201": 1,
+        "ruff:SIM401": 1,
+        "ruff:PLC0206": 1,
+        "semgrep:python.django.security.audit.xss.direct-use-of-httpresponse.direct-use-of-httpresponse": 1,
+        "ruff:FURB157": 1,
+        "semgrep:python.django.security.audit.avoid-mark-safe.avoid-mark-safe": 1,
+        "ruff:UP033": 1,
+        "ruff:DTZ003": 1,
+        "ruff:DTZ004": 1,
+        "ruff:PIE808": 1,
+        "ruff:DTZ002": 1,
+        "ruff:SIM117": 1,
+        "semgrep:python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query": 1
+      },
+      "introduced_by_tool": {
+        "ruff": 93,
+        "semgrep": 3
+      },
       "top_total_codes": [
         [
           "ruff:UP031",
@@ -2836,7 +2865,7 @@
     "empty_patch"
   ],
   "paired_tests": {
-    "n": 100,
+    "n": 89,
     "both_resolved": 73,
     "only_doc": [
       "django__django-10554",
@@ -2849,18 +2878,9 @@
       "django__django-11265",
       "django__django-11848",
       "django__django-12325",
-      "django__django-12754",
-      "django__django-12858",
-      "django__django-12965",
-      "django__django-13012",
-      "django__django-13023",
-      "django__django-13028",
-      "django__django-13033",
-      "django__django-13089",
-      "django__django-13109",
-      "django__django-13112"
+      "django__django-12754"
     ],
-    "neither_resolved": 9,
-    "mcnemar_exact_p": 0.007537841796875
+    "neither_resolved": 7,
+    "mcnemar_exact_p": 0.5078125
   }
 }
